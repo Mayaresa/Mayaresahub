@@ -140,6 +140,30 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .aweb b{font-size:16.5px;color:#14263a}
 .aweb>i{margin-left:auto;font-style:normal;font-weight:900;font-size:20px;color:#4d8a12}
 </style>
+<style>
+#shop .tabs{display:block;position:sticky;background:linear-gradient(180deg,#0f2a40,#0b2236);border:1px solid rgba(166,224,90,.25);border-radius:20px;margin:0 8px;padding:10px 8px 10px;box-shadow:0 10px 24px rgba(0,0,0,.35);overflow:visible}
+#shop .tabs .cath{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}
+#shop .tabs .cath span{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#a6e05a}
+#shop .tabs .call{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:#f4efe3;border:1.5px solid rgba(166,224,90,.45);border-radius:999px;padding:4px 11px;min-height:0}
+#shop .tabs .call[aria-pressed=true]{background:#a6e05a;color:#0b2438;border-color:#a6e05a}
+#shop .tabs .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#shop .tabs .cat{--a:#80CD29;--a2:#2f6b0f;all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:9px 3px 8px;border-radius:15px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid color-mix(in srgb,var(--a) 40%,transparent);color:#f4efe3;transition:transform .18s,box-shadow .25s,background .25s;min-width:0}
+#shop .tabs .cat i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--a) 45%,#fff 0%),var(--a2));box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 55%,transparent),0 4px 10px rgba(0,0,0,.35);transition:transform .25s}
+#shop .tabs .cat svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+#shop .tabs .cat svg .f{fill:#fff;stroke:none}
+#shop .tabs .cat b{font-size:12px;line-height:1.12;font-weight:800;letter-spacing:.01em}
+#shop .tabs .cat small{font-size:9.5px;line-height:1.15;color:#aebccb;font-weight:600}
+#shop .tabs .cat:hover{transform:translateY(-2px)}
+#shop .tabs .cat[aria-pressed=true]{background:linear-gradient(170deg,var(--a),var(--a2));border-color:var(--a);box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 35%,transparent),0 8px 22px color-mix(in srgb,var(--a) 45%,transparent);transform:translateY(-2px)}
+#shop .tabs .cat[aria-pressed=true] i{transform:scale(1.08);background:rgba(255,255,255,.22);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+#shop .tabs .cat[aria-pressed=true] small{color:rgba(255,255,255,.9)}
+#shop .tabs .cat[aria-pressed=true]::after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--a2);border-bottom:0}
+#shop .tabs .cat .fw{color:inherit!important;font-weight:inherit;background:none}#shop .tabs .cat[aria-pressed=true],#shop .tabs .cat[aria-pressed=true] b{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#shop .tabs .c-herbal{--a:#80CD29;--a2:#2f6b0f}
+#shop .tabs .c-whole{--a:#e0a92e;--a2:#8a5a0c}
+#shop .tabs .c-garden{--a:#c98a4b;--a2:#6b3f17}
+#shop .tabs .c-mid{--a:#3fa9f5;--a2:#14527f}
+</style>
 </head>
 <body>
 <div class="app" id="top">
@@ -1147,7 +1171,7 @@ body #shop .card .pr{color:#ffffff}
       <div class="day acday"><header><b>Maintenance</b><span>LONG TERM</span></header><p class="sip">Once your cleansing months are done</p><ol>
         <li><time>Daily</time><span>Reduce to <strong>6 TABLETS</strong> a day, divided with meals</span><i></i></li>
         <li><time>Yearly</time><span>Go back to <strong>10 A DAY</strong> for one month, like a spring cleaning</span><i></i></li></ol></div>
-      <a class="add" href="#shop" data-goto="detox" style="display:block;text-align:center;text-decoration:none;background:#80CD29;color:#0b2438">Order Arterial Cleansing in the Hub ↓</a>
+      <a class="add" href="#shop" data-goto="herbal" style="display:block;text-align:center;text-decoration:none;background:#80CD29;color:#0b2438">Order Arterial Cleansing in the Hub ↓</a>
       <a class="full" href="media/Mayaresa-Arterial-Cleansing-Protocol.pdf" target="_blank" rel="noopener">Download the Arterial Cleansing Protocol (PDF)</a>
       <a class="full acing" href="media/RTRE-Ingredients.pdf" target="_blank" rel="noopener">See the full RTRE ingredients (PDF)</a>
       <p class="cau">Before you start, send Mayaresa your medication list. Keep taking your prescribed medication. Not for use during pregnancy.</p>
@@ -1434,7 +1458,9 @@ const P=[
   desc:'Gluten free and vegan. A natural whole grain superfood and a healthy alternative to rice, quinoa and couscous. Cooks in about 5 minutes.',
   use:'Rinse 1 cup fonio, add to 2 cups boiling water with a pinch of salt, cover and simmer on low 5 minutes. Rest 5 minutes, fluff. Serves 4.',blends:[]}
 ];
-const TABS=[['all','All'],['mid','MAYARESA ID'],['detox','Cleanse'],['digest','Digest'],['wfc','Concentrates (Multivitamin)'],['fonio','Fonio'],['soil','Clean Soil']];
+const TABS=[['herbal','Herbal Nutrition','Detox · Bitters',['detox','digest']],['whole','Wholefood Nutrition','Multivitamins · Fonio',['wfc','fonio']],['garden','Gardens & Farms','ACRES Nano',['soil']],['mid','Mayaresa ID','Health screening',['mid']]];
+const TICON={"herbal": "<svg viewBox='0 0 32 32'><path d='M16 29V12' stroke-width='2.4'/><path d='M16 18C9 18 6 13 6 6c7 0 10 5 10 12zM16 14c0-6 4-10 10-10 0 7-4 10-10 10z' class='f'/></svg>", "whole": "<svg viewBox='0 0 32 32'><path d='M16 28V6' stroke-width='2.2'/><path d='M16 10c-3-1-5-3-5-6 3 0 5 2 5 6zM16 10c3-1 5-3 5-6-3 0-5 2-5 6zM16 16c-3-1-6-3-6-7 3 0 6 3 6 7zM16 16c3-1 6-3 6-7-3 0-6 3-6 7zM16 22c-3-1-6-3-6-7 3 0 6 3 6 7zM16 22c3-1 6-3 6-7-3 0-6 3-6 7z' class='f'/></svg>", "garden": "<svg viewBox='0 0 32 32'><path d='M3 26c4-3 9-3 13 0s9 3 13 0' stroke-width='2.4'/><path d='M16 23V13' stroke-width='2.4'/><path d='M16 15c-5 0-8-3-8-8 5 0 8 3 8 8zM16 13c0-4 3-7 8-7 0 5-3 7-8 7z' class='f'/></svg>", "mid": "<svg viewBox='0 0 32 32'><rect x='9' y='3' width='14' height='26' rx='3' stroke-width='2.2'/><path d='M16 21s-5-3-5-6.5a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1C21 18 16 21 16 21z' class='f'/><path d='M14 6.5h4' stroke-width='2'/></svg>"};
+const inTab=p=>tab==='all'||(TABS.find(t=>t[0]===tab)||[0,0,0,[]])[3].includes(p.cat);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem('myrhub_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('myrhub_'+k,JSON.stringify(v))}catch(e){}}};
@@ -1463,8 +1489,8 @@ function ctl(p){const q=cart[p.id]||0;return q?`<div class="step"><button type="
 function render(){
   if(!region)return;
   $('rsUS').classList.toggle('on',region==='us');$('rsGH').classList.toggle('on',region==='gh');$('rsUS').setAttribute('aria-pressed',region==='us');$('rsGH').setAttribute('aria-pressed',region==='gh');
-    $('tabs').innerHTML=TABS.map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${t[0]===tab}">${t[1]}</button>`).join('');
-  const list=P.filter(p=>avail(p)&&(tab==='all'||p.cat===tab));
+    $('tabs').innerHTML=`<div class="cath"><span>Shop by category</span><button type="button" class="call" data-tab="all" aria-pressed="${tab==='all'}">${tab==='all'?'Showing all':'Show all'}</button></div><div class="cgrid">`+TABS.map(t=>`<button type="button" class="cat c-${t[0]}" data-tab="${t[0]===tab?'all':t[0]}" aria-pressed="${t[0]===tab}"><i aria-hidden="true">${TICON[t[0]]}</i><b>${t[1]}</b><small>${t[2]}</small></button>`).join('')+'</div>';
+  const list=P.filter(p=>avail(p)&&inTab(p));
   let _k=0;const _solo=list.map(p=>{if(p.solo)return true;const alone=p.fill&&_k%2===0&&list.filter(q=>!q.solo).indexOf(p)===list.filter(q=>!q.solo).length-1;if(!alone)_k++;return alone});
   $('grid').innerHTML=list.length?list.map((p,_i)=>`<article class="card${_solo[_i]?' solo':''}"><button class="im${p.art?' art':''}" type="button" data-info="${p.id}" aria-label="Details: ${esc(p.name)}">${pic(p)}<span class="who">${esc(p.who)}</span></button><div class="bd"><h3>${esc(p.name)}</h3><p class="sub">${esc(sub(p))}</p><button class="more" type="button" data-info="${p.id}">What's inside</button>${p.sum?`<ul class="psum">${p.sum.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}<li class="pz">All from your phone · every report within 24 hours</li></ul>`:''}<div class="pr">${pm(p)}</div>${ced(price(p))}${ctl(p)}</div></article>`).join(''):'<p class="empty">Nothing here for your country yet. Message us on WhatsApp.</p>';
   payBox();cartBar();
