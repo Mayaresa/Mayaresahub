@@ -112,7 +112,35 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .ff-p .ff-a{color:#9fe043}.ff-p .ff-b{color:#e6b84c}
 .ff-p i{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(15px,4.2vw,20px);color:#e63946}
 .ff-p .ff-i{width:15px;height:15px;flex:none}
-</style><style>.ffd{margin:0;cursor:default}.ffd strong{font-family:Inter,sans-serif;font-weight:900;font-size:clamp(17px,4.8vw,20px);color:#fff;white-space:nowrap}.ffh .ff-ln{background:linear-gradient(90deg,transparent,#80CD29)}.ffh .ff-ln.r{background:linear-gradient(90deg,#80CD29,transparent)}</style><style>.bar .wm.wmi{background:none;letter-spacing:0;line-height:1;display:block}.bar .wm.wmi{justify-self:center}.bar .wm.wmi img{display:block;height:.765em;width:auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}</style><style>#shop .card .im img[src*="bitters"],#pSheet .dimg img[src*="bitters"],#cart img[src*="bitters"],.line img[src*="bitters"]{object-fit:contain!important;padding:6px 0}#shop .card .im img[src*="bitters"]{width:29%;height:auto;max-height:none;padding:0}</style></head>
+</style><style>.ffd{margin:0;cursor:default}.ffd strong{font-family:Inter,sans-serif;font-weight:900;font-size:clamp(17px,4.8vw,20px);color:#fff;white-space:nowrap}.ffh .ff-ln{background:linear-gradient(90deg,transparent,#80CD29)}.ffh .ff-ln.r{background:linear-gradient(90deg,#80CD29,transparent)}</style><style>.bar .wm.wmi{background:none;letter-spacing:0;line-height:1;display:block}.bar .wm.wmi{justify-self:center}.bar .wm.wmi img{display:block;height:.765em;width:auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}</style><style>#shop .card .im img[src*="bitters"],#pSheet .dimg img[src*="bitters"],#cart img[src*="bitters"],.line img[src*="bitters"]{object-fit:contain!important;padding:6px 0}#shop .card .im img[src*="bitters"]{width:29%;height:auto;max-height:none;padding:0}</style><style>
+.atv{background:linear-gradient(180deg,#2a2118,#1d1813);border:6px solid #80CD29;border-radius:24px;padding:14px;color:#f4f6f1;box-shadow:0 0 0 2px rgba(201,138,75,.35),0 16px 34px rgba(0,0,0,.4);display:grid;gap:11px;margin-top:4px}
+.atv .live{display:inline-flex;align-items:center;gap:6px;border:2px solid #FFF200;color:#FFF200;border-radius:999px;padding:3px 10px;font-weight:900;font-size:11px;letter-spacing:.18em}.atv .live i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite}.atv .ch{font-weight:900;font-size:13.5px;letter-spacing:.04em;white-space:nowrap}.atv .live{white-space:nowrap;letter-spacing:.12em!important;padding:3px 8px!important}.atv .ch b{color:#80CD29}
+.atv-k{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:900;letter-spacing:.14em;font-size:13px;color:#f4f6f1}
+.atv-k svg{width:26px;height:26px;flex:none}
+.atv .ch em{white-space:nowrap;font-style:normal;background:#c98a4b;color:#1d1813;border-radius:6px;padding:1px 6px;margin-left:4px;font-size:12px;vertical-align:2px}
+.atv-screen{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.atv-play{all:unset;cursor:pointer;display:block;position:absolute;inset:0}
+.atv-play img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;filter:saturate(1.1)}
+.atv-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.atv .play{position:absolute;left:50%;top:46%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#FFF200;z-index:1;animation:pp 1.8s infinite}
+.atv .play::after{content:"";position:absolute;left:25px;top:19px;border-left:20px solid #272727;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.atv-dur{position:absolute;left:10px;bottom:9px;z-index:1;background:#80CD29;color:#1d2a0c;font-weight:900;font-size:13px;border-radius:999px;padding:4px 11px}
+.atv-screen video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.atv h3{font-size:21px;color:#fff;margin:2px 0 0}
+.atv-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.atv-steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start;background:rgba(255,255,255,.05);border:1px solid rgba(201,138,75,.35);border-radius:12px;padding:9px 10px}
+.atv-steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:#c98a4b;color:#1d1813;font-weight:900;display:grid;place-items:center;font-size:15px}
+.atv-steps b{color:#9fe043;font-size:15.5px}
+.atv-steps span{color:#d6d0c6;font-size:14px;line-height:1.4}
+.atv-more{color:#c9bfb2;font-size:13.5px;text-align:center;margin:-2px 0 0}
+.aweb{margin-top:12px;display:flex;align-items:center;gap:12px;text-decoration:none;background:#fff;border:2px solid #80CD29;border-radius:16px;padding:12px 14px;color:#14263a}
+.aweb-i{flex:none;width:40px;height:40px;border-radius:50%;background:#80CD29;display:grid;place-items:center}
+.aweb-i svg{width:22px;height:22px;fill:none;stroke:#1d2a0c;stroke-width:2}
+.aweb small{display:block;font-size:12.5px;color:#5b6b7a;font-weight:600}
+.aweb b{font-size:16.5px;color:#14263a}
+.aweb>i{margin-left:auto;font-style:normal;font-weight:900;font-size:20px;color:#4d8a12}
+</style>
+</head>
 <body>
 <div class="app" id="top">
 
@@ -1186,6 +1214,31 @@ body #shop .card .pr{color:#ffffff}
     <span class="htv-btn">Watch the recipes on ACRES Heritage TV <span aria-hidden="true">→</span></span>
   </a>
 </div>
+<div class="soilg vgrp" id="g-soil">
+  <div class="atv">
+    <div class="atv-k"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V15" stroke="#80CD29" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17c-6 0-9-4-9-9 6 0 9 4 9 9zM16 14c0-5 3-9 9-9 0 6-3 9-9 9z" fill="#80CD29"/><path d="M4 28h24" stroke="#c98a4b" stroke-width="3" stroke-linecap="round"/></svg><span>HOW TO USE ACRES NANO</span></div>
+    <div class="htv-top"><span class="live"><i></i>ON AIR</span><span class="ch">ACRES <b>HERITAGE</b> TV <em>CH 3</em></span></div>
+    <div class="atv-screen" id="atvScreen">
+      <button type="button" class="atv-play" id="atvPlay" aria-label="Play the video: How to use ACRES Nano">
+        <img src="media/nano-farm.jpg" alt="Farmers mixing ACRES Nano into a knapsack sprayer on a farm in Ghana" loading="lazy">
+        <span class="play" aria-hidden="true"></span>
+        <span class="atv-dur">▶ 5 min video</span>
+      </button>
+    </div>
+    <h3>Watch how to use it, step by step</h3>
+    <ol class="atv-steps">
+      <li><b>Activate</b><span>Each capsule in about 60 ml of non-chlorinated water. Shake, loosen the cap, leave 48 hours out of the sun.</span></li>
+      <li><b>Dilute</b><span>About 60 ml of activated ACRES in 8 litres of water in a knapsack sprayer or watering can.</span></li>
+      <li><b>Apply</b><span>On the soil before planting, on seeds and seedlings, and on the leaves as plants grow. Use within 10 days.</span></li>
+    </ol>
+    <a class="htv-btn" href="https://mayaresa.github.io/acres-heritage-tv/?ch=3" target="_blank" rel="noopener">Explore Channel 3 on ACRES Heritage TV <span aria-hidden="true">→</span></a>
+    <p class="atv-more">Proven in Ghana, what's inside, and the full ACRES story are all on the channel.</p>
+  </div>
+  <a class="aweb" href="https://www.acresagriculture.com" target="_blank" rel="noopener">
+    <span class="aweb-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+    <span><small>More about the product</small><b>www.acresagriculture.com</b></span><i aria-hidden="true">→</i>
+  </a>
+</div>
 </div>
 <section class="contact" id="contact" aria-label="Contact Mayaresa">
   <h2>Talk to Mayaresa</h2>
@@ -1352,15 +1405,15 @@ const P=[
   blends:[['Bitter herbs','Gentian root, Blessed Thistle, Hops','The classic bitters that prime digestion.'],['Calming flowers','Roman Chamomile, Linden, Elderflower','Gentle, soothing botanicals for the gut.'],['Warming seed','Fenugreek','Rounds out the formula.']]},
  {id:'acres',cat:'soil',name:'ACRES Nano Organic Fertilizer',sub:'5-capsule pack · up to 1 acre',who:'Clean soil',usd:54,imgs:['media/acres-nano-caps.webp'],regions:['us'],
   desc:'Healing starts in the soil. ACRES Nano is a natural-advantage NPK organic fertilizer in capsules: grow more with less, at a fair price, and without the chemicals that end up in our food. Researched by the University of Ghana and approved for distribution in Ghana by PPRSD (Ministry of Food and Agriculture). The soil improves every season you use it, so you need less over time.',
-  use:'Activate, dilute and apply, following the instructions in every pack. 5 capsules treat about 1 acre of well-kept land, or half an acre of badly depleted land (which may need a second application in the first season). Message Mayaresa for guidance on your garden or farm.',
+  use:'Activate, dilute and apply, as shown in the short video below. 5 capsules treat about 1 acre of well-kept land, or half an acre of badly depleted land (which may need a second application in the first season). Message Mayaresa for guidance on your garden or farm.',
   blends:[['Nano organic','Ultra-fine natural nutrients','Taken up quickly by plants.'],['Living soil','Feeds soil life','Healthier soil, season after season.'],['Clean food','No chemical residue','From the soil in the fields to the food on your plate.']]},
  {id:'acres1',cat:'soil',name:'ACRES Nano: 1 Acre pack',sub:'10 capsules · 1 acre',who:'Clean soil',usd:null,ghs:600,imgs:['media/acres-nano-caps.webp'],regions:['gh'],
   desc:'Healing starts in the soil. ACRES Nano is a natural-advantage NPK organic fertilizer in capsules: grow more with less, at a fair price, and without the chemicals that end up in our food. Researched by the University of Ghana and approved for distribution in Ghana by PPRSD (Ministry of Food and Agriculture). The soil improves every season you use it, so you need less over time.',
-  use:'Activate, dilute and apply, following the instructions in every pack. The 10 capsules treat one acre. Message Mayaresa for guidance on your farm.',
+  use:'Activate, dilute and apply, as shown in the short video below. The 10 capsules treat one acre. Message Mayaresa for guidance on your farm.',
   blends:[['Nano organic','Ultra-fine natural nutrients','Taken up quickly by plants.'],['Living soil','Feeds soil life','Healthier soil, season after season.'],['Clean food','No chemical residue','From the soil in the fields to the food on your plate.']]},
  {id:'acresg',cat:'soil',name:'ACRES Nano: Garden pack',sub:'3 capsules · home garden',who:'Clean soil',usd:null,ghs:225,imgs:['media/acres-nano-caps.webp'],regions:['gh'],
   desc:'ACRES Nano Organic Fertilizer sized for the home garden. Grow your own clean vegetables and herbs in living soil, without chemicals. Researched by the University of Ghana and approved by PPRSD (Ministry of Food and Agriculture).',
-  use:'Activate, dilute and apply, following the instructions in the pack. Message Mayaresa for guidance on your garden.',
+  use:'Activate, dilute and apply, as shown in the short video below. Message Mayaresa for guidance on your garden.',
   blends:[['Nano organic','Ultra-fine natural nutrients','Taken up quickly by plants.'],['Living soil','Feeds soil life','Healthier soil, season after season.']]},
  {id:'men',cat:'wfc',name:"Men's Wholefood Multivitamin",sub:'3-month supply',subGh:'1-week supply (7 days)',ghs:175,imgsGh:['img/men_pack.webp'],who:'Adults & Young Adults (male)',usd:189,imgs:['media/boxM2.webp'],regions:['us','gh'],
   desc:'Five chewable whole food tablets plus two oil softgels (swallow these) in each daily pack. Supports energy, stamina, strength and steady everyday wellbeing.',
@@ -1683,9 +1736,9 @@ function lay(){const st=document.querySelector('.stage');if(!st)return;const W=s
 addEventListener('load',lay);addEventListener('resize',lay);setTimeout(lay,300);
 }</script><script>{
 const $=i=>document.getElementById(i),V=$('vault');
-const MAP={mid:'g-mid',detox:'g-det',rtre:'g-art',men:'g-wfc',women:'g-wfc',kids:'g-wfc',fonio:'g-fon',fonio5:'g-fon'};
+const MAP={mid:'g-mid',detox:'g-det',rtre:'g-art',men:'g-wfc',women:'g-wfc',kids:'g-wfc',fonio:'g-fon',fonio5:'g-fon',acres:'g-soil',acres1:'g-soil',acresg:'g-soil'};
 let want=null;
-const park=()=>V.querySelectorAll('.vgrp').length<5&&document.querySelectorAll('#pBody .vgrp').forEach(g=>V.appendChild(g));
+const park=()=>V.querySelectorAll('.vgrp').length<6&&document.querySelectorAll('#pBody .vgrp').forEach(g=>V.appendChild(g));
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-info]');if(t){if(t.closest('#iSheet'))$('iSheet').classList.remove('open');park();want=MAP[t.dataset.info]||null;return}
  const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;
@@ -1697,5 +1750,10 @@ document.addEventListener('click',e=>{
 },true);
 new MutationObserver(()=>{if(!want)return;const g=$(want);want=null;if(g){const pb=$('pBody');pb.appendChild(g)}}).observe($('pBody'),{childList:true});
 }</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('#atvPlay');if(!b)return;e.preventDefault();e.stopPropagation();
+var sc=b.parentNode,v=document.createElement('video');v.src='https://mayaresa.github.io/acres-heritage-tv/media/nano-explainer.mp4';v.poster='media/nano-farm.jpg';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;
+b.remove();sc.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});},true);
+</script>
 </body>
 </html>
