@@ -87,6 +87,20 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .si-join i{font-style:normal}
 .si-more{display:block;width:100%;margin-top:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px;font-weight:800;font-size:15px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.nxs.sbn,.nxs.sbn::before,.sbn .sb-fx b,.sbn .sb-go{animation:none}}
+</style><style>
+.creed{position:relative;margin:20px 0 6px;padding:2px;border-radius:26px;background:conic-gradient(from var(--ca,0deg),#ffd166,#80CD29,#5fb8ff,#e63946,#ffd166);animation:mhcr 8s linear infinite;box-shadow:0 0 34px rgba(255,209,102,.25)}
+@property --ca{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes mhcr{to{--ca:360deg}}
+.cr-in{border-radius:24px;padding:22px 18px 20px;text-align:center;background:radial-gradient(90% 120% at 50% 0%,#173f5a 0%,#0b2438 55%,#06131f 100%)}
+.cr-k{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:.32em;color:#ffd166}
+.cr-k i{display:block;width:26px;height:1.5px;background:linear-gradient(90deg,transparent,#ffd166)}.cr-k i:last-child{background:linear-gradient(90deg,#ffd166,transparent)}
+.tv .creed p.cr-w{margin:8px 0 0;padding-bottom:.14em;font-family:Lora,Georgia,serif;font-weight:700;font-size:clamp(36px,11vw,54px);line-height:1;letter-spacing:.06em;background:linear-gradient(180deg,#ffe7a3,#e6b84c 55%,#b88a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(230,184,76,.35))}
+.tv .creed p.cr-m{margin:8px 0 0;font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(19px,5.4vw,24px);color:#9fe043}
+.cr-m b{color:#ffd166;margin:0 6px;font-style:normal}
+.cr-ln{display:block;width:90px;height:3px;border-radius:3px;margin:14px auto;background:linear-gradient(90deg,#80CD29,#ffd166,#e63946)}
+.tv .creed p.cr-s{margin:0 auto;max-width:440px;color:#dbe5ec;font-size:16px;line-height:1.5}
+.cr-s em{font-style:normal;font-weight:800;color:#fff}
+@media (prefers-reduced-motion:reduce){.creed{animation:none}}
 </style></head>
 <body>
 <div class="app" id="top">
@@ -327,6 +341,13 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
     <div class="it i6"><img src="media/acres-nano-caps.webp" alt=""><span class="tg"><i>6</i>CLEAN SOIL</span></div>
   </div>
   <div class="kick"><span>FOOD &amp; FARMACY</span><span>US &amp; GHANA</span></div>
+  <div class="creed"><div class="cr-in">
+    <span class="cr-k"><i aria-hidden="true"></i>THE MEANING<i aria-hidden="true"></i></span>
+    <p class="cr-w">Mayaresa</p>
+    <p class="cr-m">my wellness <b aria-hidden="true">·</b> my healing</p>
+    <span class="cr-ln" aria-hidden="true"></span>
+    <p class="cr-s">Every product here is <em>chosen because it truly heals</em>, from the body to the food on your plate.</p>
+  </div></div>
   <a class="nxs sbn" id="nxs" href="#season-join" hidden></a>
 </section>
 <section id="shop">
