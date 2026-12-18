@@ -112,7 +112,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .ff-p .ff-a{color:#9fe043}.ff-p .ff-b{color:#e6b84c}
 .ff-p i{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(15px,4.2vw,20px);color:#e63946}
 .ff-p .ff-i{width:15px;height:15px;flex:none}
-</style><style>.ffd{margin:0;cursor:default}.ffd strong{font-family:Inter,sans-serif;font-weight:900;font-size:clamp(17px,4.8vw,20px);color:#fff;white-space:nowrap}.ffh .ff-ln{background:linear-gradient(90deg,transparent,#80CD29)}.ffh .ff-ln.r{background:linear-gradient(90deg,#80CD29,transparent)}</style><style>.bar .wm.wmi{background:none;letter-spacing:0;line-height:1;display:block}.bar .wm.wmi{justify-self:center}.bar .wm.wmi img{display:block;height:.765em;width:auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}</style></head>
+</style><style>.ffd{margin:0;cursor:default}.ffd strong{font-family:Inter,sans-serif;font-weight:900;font-size:clamp(17px,4.8vw,20px);color:#fff;white-space:nowrap}.ffh .ff-ln{background:linear-gradient(90deg,transparent,#80CD29)}.ffh .ff-ln.r{background:linear-gradient(90deg,#80CD29,transparent)}</style><style>.bar .wm.wmi{background:none;letter-spacing:0;line-height:1;display:block}.bar .wm.wmi{justify-self:center}.bar .wm.wmi img{display:block;height:.765em;width:auto;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}</style><style>#shop .card .im img[src*="bitters"],#pSheet .dimg img[src*="bitters"],#cart img[src*="bitters"],.line img[src*="bitters"]{object-fit:contain!important;padding:6px 0}#shop .card .im img[src*="bitters"]{width:29%;height:auto;max-height:none;padding:0}</style></head>
 <body>
 <div class="app" id="top">
 
@@ -1346,6 +1346,22 @@ const P=[
   desc:'RTRE provides complete supplemental nourishment to the body while specifically cleansing the arteries to enhance blood flow. For adults on medication, or managing blood pressure, blood sugar, prostate health or circulation. Sold only as a 3-month package: 3 bottles of 300 tablets.',
   use:'10 tablets a day with meals (4 breakfast, 3 lunch, 3 supper) for one month for every 10 years of age. Then 6 a day for maintenance, with one month a year at 10 a day. Send Mayaresa your medication list before you start. Not for use during pregnancy.',
   blends:[['Vitamins','A, D3, E, C, B-complex','The full spectrum in every tablet.'],['Minerals','Magnesium, potassium, zinc','Plus selenium, chromium, calcium and more.'],['Amino acids & lipotropics','Choline, methionine, L-cysteine','With lemon bioflavonoids and antioxidants.']]},
+ {id:'bitters',cat:'digest',name:'Old World Bitters',sub:'1 oz spray · Herbalist & Alchemist',who:'Digestion',usd:17,ghs:215,imgs:['media/bitters.webp'],regions:['us','gh'],
+  desc:'A traditional herbal bitters tincture by Herbalist & Alchemist (formulated by herbalist David Winston) that supports healthy digestive function. One or two sprays on the tongue before meals wakes up digestion so your body is ready to break down and use its food.',
+  use:'1 to 2 sprays on the tongue, 10 to 15 minutes before meals. Eat slowly, chew well, keep meals simple and relax while you eat. Do not use if you have hyperchlorhydria (too much stomach acid); use with care if you have gastric ulcers or gastritis. Contains certified organic alcohol.',
+  blends:[['Bitter herbs','Gentian root, Blessed Thistle, Hops','The classic bitters that prime digestion.'],['Calming flowers','Roman Chamomile, Linden, Elderflower','Gentle, soothing botanicals for the gut.'],['Warming seed','Fenugreek','Rounds out the formula.']]},
+ {id:'acres',cat:'soil',name:'ACRES Nano Organic Fertilizer',sub:'5-capsule pack · up to 1 acre',who:'Clean soil',usd:54,imgs:['media/acres-nano-caps.webp'],regions:['us'],
+  desc:'Healing starts in the soil. ACRES Nano is a natural-advantage NPK organic fertilizer in capsules: grow more with less, at a fair price, and without the chemicals that end up in our food. Researched by the University of Ghana and approved for distribution in Ghana by PPRSD (Ministry of Food and Agriculture). The soil improves every season you use it, so you need less over time.',
+  use:'Activate, dilute and apply, following the instructions in every pack. 5 capsules treat about 1 acre of well-kept land, or half an acre of badly depleted land (which may need a second application in the first season). Message Mayaresa for guidance on your garden or farm.',
+  blends:[['Nano organic','Ultra-fine natural nutrients','Taken up quickly by plants.'],['Living soil','Feeds soil life','Healthier soil, season after season.'],['Clean food','No chemical residue','From the soil in the fields to the food on your plate.']]},
+ {id:'acres1',cat:'soil',name:'ACRES Nano: 1 Acre pack',sub:'10 capsules · 1 acre',who:'Clean soil',usd:null,ghs:600,imgs:['media/acres-nano-caps.webp'],regions:['gh'],
+  desc:'Healing starts in the soil. ACRES Nano is a natural-advantage NPK organic fertilizer in capsules: grow more with less, at a fair price, and without the chemicals that end up in our food. Researched by the University of Ghana and approved for distribution in Ghana by PPRSD (Ministry of Food and Agriculture). The soil improves every season you use it, so you need less over time.',
+  use:'Activate, dilute and apply, following the instructions in every pack. The 10 capsules treat one acre. Message Mayaresa for guidance on your farm.',
+  blends:[['Nano organic','Ultra-fine natural nutrients','Taken up quickly by plants.'],['Living soil','Feeds soil life','Healthier soil, season after season.'],['Clean food','No chemical residue','From the soil in the fields to the food on your plate.']]},
+ {id:'acresg',cat:'soil',name:'ACRES Nano: Garden pack',sub:'3 capsules · home garden',who:'Clean soil',usd:null,ghs:225,imgs:['media/acres-nano-caps.webp'],regions:['gh'],
+  desc:'ACRES Nano Organic Fertilizer sized for the home garden. Grow your own clean vegetables and herbs in living soil, without chemicals. Researched by the University of Ghana and approved by PPRSD (Ministry of Food and Agriculture).',
+  use:'Activate, dilute and apply, following the instructions in the pack. Message Mayaresa for guidance on your garden.',
+  blends:[['Nano organic','Ultra-fine natural nutrients','Taken up quickly by plants.'],['Living soil','Feeds soil life','Healthier soil, season after season.']]},
  {id:'men',cat:'wfc',name:"Men's Wholefood Multivitamin",sub:'3-month supply',subGh:'1-week supply (7 days)',ghs:175,imgsGh:['img/men_pack.webp'],who:'Adults & Young Adults (male)',usd:189,imgs:['media/boxM2.webp'],regions:['us','gh'],
   desc:'Five chewable whole food tablets plus two oil softgels (swallow these) in each daily pack. Supports energy, stamina, strength and steady everyday wellbeing.',
   use:'Adults: 1 pack daily with breakfast; very active men may take 2 (breakfast and lunch). Ages 12–17: 1 pack daily with breakfast.',
@@ -1365,7 +1381,7 @@ const P=[
   desc:'Gluten free and vegan. A natural whole grain superfood and a healthy alternative to rice, quinoa and couscous. Cooks in about 5 minutes.',
   use:'Rinse 1 cup fonio, add to 2 cups boiling water with a pinch of salt, cover and simmer on low 5 minutes. Rest 5 minutes, fluff. Serves 4.',blends:[]}
 ];
-const TABS=[['all','All'],['mid','MAYARESA ID'],['detox','Cleanse'],['wfc','Concentrates (Multivitamin)'],['fonio','Fonio']];
+const TABS=[['all','All'],['mid','MAYARESA ID'],['detox','Cleanse'],['digest','Digest'],['wfc','Concentrates (Multivitamin)'],['fonio','Fonio'],['soil','Clean Soil']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem('myrhub_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('myrhub_'+k,JSON.stringify(v))}catch(e){}}};
