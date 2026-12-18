@@ -55,7 +55,39 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .stage .it.i1 img{height:min(23vw,322px)!important}.stage .it.i2 .duo img{height:min(17.5vw,245px)!important}.stage .it.i2 .duo img.cdx{height:min(19.5vw,273px)!important}
 .stage .it.i5 img{height:min(20vw,280px)}.stage .it.i3 img{height:min(38vw,532px)!important}.stage .it.i4 img{height:min(19.5vw,273px)!important}.stage .it.i6 img{height:min(17vw,238px)}
 .stage .it.i5{bottom:14%}.stage .it.i6{bottom:12%}}
-</style><style>#pBody .vgrp{margin:18px -16px 0;padding:18px 16px 8px;border-top:1px solid var(--line);border-radius:0}#pBody .vgrp>*:first-child{margin-top:0}</style></head>
+</style><style>#pBody .vgrp{margin:18px -16px 0;padding:18px 16px 8px;border-top:1px solid var(--line);border-radius:0}#pBody .vgrp>*:first-child{margin-top:0}</style><style>
+.nxs.sbn{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic k c" "ic t c" "ic d c" "go go go";gap:2px 14px;align-items:center;margin:18px 0 4px;padding:20px 18px 18px;border-radius:26px;overflow:hidden;isolation:isolate;text-decoration:none;color:#fff;border:2px solid var(--c);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 55%,#0b2438) 0%,#0b2438 55%,#06131f 100%);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 40px color-mix(in srgb,var(--c) 45%,transparent),0 18px 40px rgba(0,0,0,.35);animation:mhsbglow 3.2s ease-in-out infinite}
+@keyframes mhsbglow{50%{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 70px color-mix(in srgb,var(--c) 70%,transparent),0 18px 40px rgba(0,0,0,.35)}}
+.nxs.sbn::before{content:"";position:absolute;inset:-60% -30%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--c) 45%,transparent) 80%,transparent 90%);animation:mhspin 7s linear infinite;opacity:.55}
+.sbn .sb-fx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sbn .sb-fx b{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;box-shadow:0 0 8px var(--c);animation:mhsbfall 6s linear infinite}
+.sbn .sb-fx b:nth-child(1){left:6%;animation-delay:-1s}.sbn .sb-fx b:nth-child(2){left:14%;animation-delay:-3.5s;width:4px;height:4px}.sbn .sb-fx b:nth-child(3){left:22%;animation-delay:-5s}.sbn .sb-fx b:nth-child(4){left:31%;animation-delay:-2s;width:3px;height:3px}.sbn .sb-fx b:nth-child(5){left:40%;animation-delay:-4.2s}.sbn .sb-fx b:nth-child(6){left:48%;animation-delay:-.4s;width:4px;height:4px}.sbn .sb-fx b:nth-child(7){left:57%;animation-delay:-2.8s}.sbn .sb-fx b:nth-child(8){left:65%;animation-delay:-5.6s;width:3px;height:3px}.sbn .sb-fx b:nth-child(9){left:72%;animation-delay:-1.7s}.sbn .sb-fx b:nth-child(10){left:80%;animation-delay:-3.1s;width:5px;height:5px}.sbn .sb-fx b:nth-child(11){left:88%;animation-delay:-4.8s}.sbn .sb-fx b:nth-child(12){left:94%;animation-delay:-.9s;width:3px;height:3px}.sbn .sb-fx b:nth-child(13){left:36%;animation-delay:-5.9s;width:3px;height:3px}.sbn .sb-fx b:nth-child(14){left:84%;animation-delay:-2.3s}
+@keyframes mhsbfall{to{transform:translateY(260px) translateX(18px)}}
+.sbn .sb-ic{grid-area:ic;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);border:1.5px solid var(--c);color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 50%,transparent)}
+.sbn .sb-ic svg{width:40px;height:40px;flex:none}.sbn span{flex:initial;font-weight:inherit}.sbn .sb-t{font-weight:400}
+.sbn .sb-k{grid-area:k;font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--c)}
+.sbn .sb-t{grid-area:t;font-family:Anton,Impact,sans-serif;font-size:clamp(28px,8.4vw,40px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+.sbn .sb-t em{font-style:normal;color:var(--c)}
+.sbn .sb-d{grid-area:d;font-size:13.5px;color:#c9d6e0;font-weight:600}
+.sbn .sb-c{grid-area:c;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#fff;color:#0b2438;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 40%,transparent)}
+.sbn .sb-fx b{padding:0;font-size:0;flex:none}.sbn .sb-c b{background:none;padding:0;color:#0b2438;font-weight:400;font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1;margin-top:8px}.sbn .sb-c small{color:#0b2438;display:block;font-size:9.5px;font-weight:800;margin-top:-14px;letter-spacing:.04em}
+.sbn .sb-go{grid-area:go;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--c);color:#0b2438;font-weight:900;font-size:17px;border-radius:999px;padding:13px 18px;animation:mhpulse 2s infinite}
+.sbn .sb-go i{font-style:normal}
+.si-h{border-radius:20px;padding:18px 16px;color:#fff;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--c) 55%,#0b2438),#0b2438 65%);border:2px solid var(--c);margin-bottom:14px;position:relative}
+.si-h .si-ic{position:absolute;right:14px;top:14px;color:var(--c)}.si-h .si-ic svg{width:44px;height:44px}
+.si-h small{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--c)}
+.si-h h4{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1.05;margin:6px 0;text-transform:uppercase;color:#fff}.si-h h4 em{font-style:normal;color:var(--c)}
+.si-h p{margin:0;color:#c9d6e0;font-size:14.5px}
+.si-s{font-size:18px;margin:16px 0 6px}.si-p{margin:0;font-size:15px;line-height:1.5}
+.si-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.si-l li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 38px;position:relative;font-size:14px;color:var(--muted)}
+.si-l li::before{content:"✓";position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:50%;background:#80CD29;color:#0b2438;font-weight:900;font-size:11px;display:grid;place-items:center}
+.si-l b{display:block;color:var(--ink);font-size:15px}
+.si-join{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;border:0;border-radius:16px;padding:16px;background:var(--c);color:#0b2438;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.si-join i{font-style:normal}
+.si-more{display:block;width:100%;margin-top:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px;font-weight:800;font-size:15px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.nxs.sbn,.nxs.sbn::before,.sbn .sb-fx b,.sbn .sb-go{animation:none}}
+</style></head>
 <body>
 <div class="app" id="top">
 
@@ -292,13 +324,10 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
     <div class="it i5"><img src="media/bitters.webp" alt=""><span class="tg"><i>3</i>DIGEST</span></div>
     <div class="it i3"><img src="media/capsule.png" alt=""><span class="tg"><i>4</i>NOURISH</span></div>
     <div class="it i4"><img src="media/fonio-5kg.png" alt=""><span class="tg"><i>5</i>REAL FOOD</span></div>
-    <div class="it i6"><img src="media/acres-nano.webp" alt=""><span class="tg"><i>6</i>CLEAN SOIL</span></div>
+    <div class="it i6"><img src="media/acres-nano-caps.webp" alt=""><span class="tg"><i>6</i>CLEAN SOIL</span></div>
   </div>
   <div class="kick"><span>FOOD &amp; FARMACY</span><span>US &amp; GHANA</span></div>
-  <h1>Know your body, <span class="cu">clean up the past</span> <em>&amp; nourish yourself.</em></h1>
-  <p>Four steps: know your body, cleanse, nourish and eat real food. Shop every step here and send your order to Mayaresa on WhatsApp.</p>
-  <a class="ready" href="#shop"><span>Ready to shop?<small>Go straight to the order page</small></span><b aria-hidden="true">→</b></a>
-  <a class="nxs" id="nxs" href="#seasons" hidden></a>
+  <a class="nxs sbn" id="nxs" href="#season-join" hidden></a>
 </section>
 <section id="shop">
   <div class="shophead">
@@ -1434,6 +1463,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-reg]');if(
 if(!region){$('gate').hidden=false;requestAnimationFrame(fitFF)}else{clean();render();goHash()}
 }
 </script>
+<div class="sheet" id="iSheet" role="dialog" aria-modal="true" aria-labelledby="iT">
+  <div class="grab"></div>
+  <div class="sh"><h3 id="iT">Detox Season</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="iBody"></div>
+</div>
 <div class="sheet" id="sSheet" role="dialog" aria-modal="true" aria-labelledby="sT">
   <div class="grab"></div>
   <div class="sh"><h3 id="sT">Join a Detox Season</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
@@ -1471,7 +1505,18 @@ function nextSeason(){return SEASONS.find(s=>state(s).k==='now')||SEASONS.find(s
 function chip(s){const st=state(s);if(st.k==='now')return st.left?`Happening now · ${st.left} day${st.left===1?'':'s'} left`:'Last day today';if(st.k==='past')return'Next year';
  return st.days<=60?`Starts in ${st.days} days`:`${MON[s.m]} ${st.y}`}
 function cards(){const nx=nextSeason();$('ssnG').innerHTML=SEASONS.map(s=>{const st=state(s);return`<div class="sc${nx&&nx.id===s.id?' nx':''}" style="--c:${s.c}">${IC[s.id]}<span class="ch">${chip(s)}</span><b>${nm(s)}</b><span class="mo">All of ${MON[s.m]}</span><span class="st">${st.k==='past'?'Dates for next year coming soon.':`Suggested start: ${fd(s.start)}<br>Order your kit by ${fd(s.by).replace(/^\w+, /,'')}`}</span><button type="button" data-season="${s.id}"${st.k==='past'?' disabled style="opacity:.5"':''}>${st.k==='now'?'Join now':'Join'}</button></div>`}).join('');
- const strip=$('nxs');if(strip&&nx){const st=state(nx);strip.style.setProperty('--c',nx.c);strip.innerHTML=`${IC[nx.id]}<span>${nm(nx)} ${st.y}<small>${st.k==='now'?'Happening now · join any day this '+MON[nx.m]:'All of '+MON[nx.m]+' · suggested start '+fd(nx.start)}</small></span><b>Join</b>`;strip.hidden=false}}
+ const strip=$('nxs');if(strip&&nx){const st=state(nx);strip.style.setProperty('--c',nx.c);strip.innerHTML=`<i class="sb-fx" aria-hidden="true">${'<b></b>'.repeat(14)}</i><span class="sb-ic">${IC[nx.id]}</span><span class="sb-k">MAYARESA DETOX SEASON</span><span class="sb-t">${nm(nx)} <em>${st.y}</em></span><span class="sb-d">${st.k==='now'?'Happening now · join any day in '+MON[nx.m]:'All of '+MON[nx.m]+' · starts '+fd(nx.start)}</span><span class="sb-c">${st.k==='now'?'<b>'+st.left+'</b><small>days left</small>':'<b>'+st.days+'</b><small>days to go</small>'}</span><span class="sb-go">Learn more &amp; join <i aria-hidden="true">→</i></span>`;strip.hidden=false}}
+
+function seasonInfo(){const s=nextSeason()||SEASONS[0],st=state(s),gh=reg()==='gh',y=s.start.slice(0,4);
+ $('iT').textContent=nm(s)+' '+y;
+ $('iBody').innerHTML=`<div class="si-h" style="--c:${s.c}"><span class="si-ic">${IC[s.id]}</span><small>MAYARESA DETOX SEASON</small><h4>${nm(s)} <em>${y}</em></h4><p>${st.k==='now'?'Happening now. Join any day in '+MON[s.m]+'.':'All of '+MON[s.m]+'. Suggested start: '+fd(s.start)+'.'}</p></div>
+ <h5 class="si-s">What is the Mayaresa Detox?</h5>
+ <p class="si-p">A two-day, deep tissue cleanse for the gallbladder and mucus elimination. For two days, the Detox Water and the Mayaresa Detox Soup are your only food and fluids, alongside the six bottles in your kit.</p>
+ <ul class="si-l"><li><b>Your kit</b>4 Fluid Flush, 1 Olive Formula and 1 Cell Detox (6 oz bottles)</li><li><b>Two days</b>Day 1 evening and Day 2, with simple bottle timings</li><li><b>${gh?'GH₵750':'$175'}</b>per kit, ${gh?'delivery':'shipping'} confirmed on WhatsApp</li></ul>
+ <h5 class="si-s">Why join a season?</h5>
+ <ul class="si-l"><li><b>Join others</b>Cleanse in the same month as the whole Mayaresa community</li><li><b>A whole month</b>Start on the suggested Monday or any day in ${MON[s.m]}</li><li><b>Free 15-minute consultation</b>Optional, with Mayaresa, during your season</li><li><b>Private Season Room</b>Guide video and season updates, opened with your code</li></ul>
+ <button type="button" class="si-join" data-sjoin="${s.id}" style="--c:${s.c}">Join the ${nm(s)} <i aria-hidden="true">→</i></button>
+ <button type="button" class="si-more" data-info="detox">See the full 2-day protocol</button>`}
 function openS(sh){$('veil').classList.add('open');sh.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>{const x=sh.querySelector('[data-close]');x&&x.focus()},50)}
 let cur=null,startOpt='suggested',kitOpt='send',gender='';
 function joinForm(id){cur=SEASONS.find(s=>s.id===id)||nextSeason()||SEASONS[0];const gh=reg()==='gh',price=gh?'GH₵750':'$175';
@@ -1495,7 +1540,8 @@ function sLink(){const a=$('sSend');if(a)a.href='https://api.whatsapp.com/send?p
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if('close' in d&&(t.getAttribute('href')||'').startsWith('#')){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));$('veil').classList.remove('open');document.body.style.overflow=''}
  if(d.season){joinForm(d.season);openS($('sSheet'))}
- else if(t.id==='nxs'){e.preventDefault();e.stopPropagation();const n=nextSeason();joinForm(n&&n.id);openS($('sSheet'))}
+ else if(t.id==='nxs'){e.preventDefault();e.stopPropagation();seasonInfo();openS($('iSheet'))}
+ else if(d.sjoin){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));joinForm(d.sjoin);openS($('sSheet'))}
  else if(d.sg){gender=d.sg;t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));sLink()}
  else if(d.ss){startOpt=d.ss;t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));sLink()}
  else if(d.sk){kitOpt=d.sk;const keep={n:v('sNm'),p:v('sPh'),c:v('sCt'),k:$('sCn').checked};joinForm(cur.id);$('sNm').value=keep.n;$('sPh').value=keep.p;$('sCt').value=keep.c;$('sCn').checked=keep.k;sLink()}
@@ -1592,7 +1638,7 @@ const MAP={mid:'g-mid',detox:'g-det',rtre:'g-art',men:'g-wfc',women:'g-wfc',kids
 let want=null;
 const park=()=>V.querySelectorAll('.vgrp').length<5&&document.querySelectorAll('#pBody .vgrp').forEach(g=>V.appendChild(g));
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-info]');if(t){park();want=MAP[t.dataset.info]||null;return}
+ const t=e.target.closest('[data-info]');if(t){if(t.closest('#iSheet'))$('iSheet').classList.remove('open');park();want=MAP[t.dataset.info]||null;return}
  const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;
  const el=document.getElementById(h.slice(1));
  if(el&&V.contains(el)){e.preventDefault();e.stopImmediatePropagation();const g=el.closest('.vgrp');const pid=Object.keys(MAP).find(k=>MAP[k]===g.id);const b=document.querySelector('#grid [data-info="'+pid+'"]');
