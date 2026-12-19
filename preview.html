@@ -184,7 +184,28 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .secbar.c-mid{--a:#3fa9f5;--a2:#14527f}
 @media(max-width:370px){.secbar b{font-size:17px}.secbar em{display:none}}
 </style>
-<style>#shop .card.solo .im img[src*="bitters"]{width:52%}</style></head>
+<style>#shop .card.solo .im img[src*="bitters"]{width:52%}</style><style>/*HDR2*/
+.bar .brand{display:flex!important;flex-wrap:nowrap!important;flex-direction:row;align-items:center;justify-content:center;gap:0;margin:0!important;flex:1 1 0!important;min-width:0;padding-right:2vw}
+.bar .logo{--lg:44px}
+.bar .brand .wm{line-height:0;display:block;flex:none}
+.bar .brand .wm img{height:3.45vw!important;max-height:30px;width:auto!important;display:block}
+.bar .brand .tagx.tagh{flex:none;border:0!important;margin:0 0 0 1.6vw!important;padding:0!important;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500!important;letter-spacing:0!important;font-size:4.15vw!important;line-height:1!important;color:#9fe043!important;white-space:nowrap;text-transform:none;transform:translateY(-.08em)}
+.bar .brand .tagx.tagh::before,.bar .brand .tagx.tagh::after{display:none!important}
+.bar .brand .hub{flex:none;margin-left:2.4vw!important;font-size:3.3vw!important;padding:.3em .5em!important;border-radius:.3em .6em .6em .3em!important;align-self:center!important;line-height:1!important;letter-spacing:.04em;grid-row:auto!important}
+.bar .brand .hub::before{width:5px!important;height:5px!important;margin-top:-2.5px!important;left:-3.5px!important}
+.bar .brand .br{display:none!important}
+@media(max-width:719px){.bar .logo{width:44px!important;height:44px!important}}
+@media(min-width:720px){.bar .brand{padding-right:0}.bar .brand .wm img{height:30px!important}.bar .brand .tagx.tagh{font-size:34px!important;margin-left:14px!important}.bar .brand .hub{font-size:26px!important;margin-left:16px!important}}
+.tv{padding-top:6px!important}
+</style>
+
+<style>/*SHOW2*/@media(max-width:719px){
+.stage{height:70vw!important;margin-top:-6px}
+.stage .it.i1 img{height:24.8vw!important}.stage .it.i2 .duo img{height:17.3vw!important}.stage .it.i2 .duo img.cdx{height:19.4vw!important}
+.stage .it.i5 img{height:23.8vw!important}.stage .it.i3 img{height:44.3vw!important}.stage .it.i4 img{height:21.1vw!important}.stage .it.i6 img{height:18.4vw!important}
+}</style>
+
+</head>
 <body>
 <div class="app" id="top">
 
@@ -204,7 +225,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 </style>
 <header class="bar">
   <a class="logo" href="#top" aria-label="Mayaresa Hub home"><img src="icon_dark.png" alt=""></a>
-  <div class="nm brand"><span class="wm wmi"><img src="media/mayaresa-wordmark.png" alt="MAYARESA"></span><span class="hub">HUB</span><span class="br"></span><span class="tagx tagh">my healing</span></div>
+  <div class="nm brand"><span class="wm wmi"><img src="media/mayaresa-wordmark.png" alt="MAYARESA"></span><span class="tagx tagh">my healing</span><span class="hub">HUB</span></div>
   <div class="rsw" role="group" aria-label="Choose where you shop"><button type="button" class="rso" data-reg="us" id="rsUS"><span class="fl">🇺🇸</span><span class="rt"><b>US</b><small>Shoppers</small></span></button><button type="button" class="rso" data-reg="gh" id="rsGH"><span class="fl">🇬🇭</span><span class="rt"><b>GH</b><small>Shoppers</small></span></button></div>
 </header>
 
@@ -411,7 +432,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 
 </style>
 <section class="tv" aria-label="Welcome">
-  <div class="ffh"><span class="ff-ln" aria-hidden="true"></span><span class="fdom ffd"><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 15C3 12 2 6 8 1c6 5 5 11 0 14z" fill="#0b2438"/><path d="M8 14V5" stroke="#80CD29" stroke-width="1.3" stroke-linecap="round"/></svg></span><strong>Food <b>&amp;</b> Farmacy</strong></span><span class="ff-ln r" aria-hidden="true"></span></div>
   <div class="stage" aria-hidden="true">
     <div class="sky"></div>
     <div class="ring"></div><div class="ring r2"></div>
@@ -1299,7 +1319,6 @@ footer img{width:190px}footer .c{color:#f4efe3;font-size:14px}
 </style>
 <footer>
   <img src="logo_light.png" alt="Mayaresa, Healing the Nations">
-  <a class="fdom" href="https://mayaresahub.com"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0b2438" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><strong>mayaresahub<b>.com</b></strong></a>
   <p class="c">Mayaresa Personalized Nutrition · Healing the Nations</p>
   <p>Mayaresa's information is checked and cross-checked against trusted sources. Recommendations are based on professional and clients' shared experience; Mayaresa does not endorse products.</p>
   <p>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease, and do not replace care from your physician. Products contain fish (salmon, cod liver oil) and beef liver; ask us about allergies.</p>
@@ -1780,7 +1799,7 @@ function lay(){const st=document.querySelector('.stage');if(!st)return;const W=s
  const its=ORD.map(k=>st.querySelector('.it.'+k)).filter(Boolean);
  its.forEach(it=>{it.style.left='0px';it.style.right='auto';it.style.marginLeft='0'});
  const ws=its.map(it=>{let L=1e9,R=-1e9;it.querySelectorAll('img').forEach(i=>{const b=i.getBoundingClientRect();L=Math.min(L,b.left);R=Math.max(R,b.right)});return{off:L-it.getBoundingClientRect().left,w:R-L}});
- const v0=Math.max(0,-SL),VW=Math.min(W-v0,document.documentElement.clientWidth-Math.max(SL,0)),m=VW*.035,tot=ws.reduce((a,b)=>a+b.w,0),gap=Math.max(4,(VW-2*m-tot)/(its.length-1));let x=v0+m;
+ const v0=Math.max(0,-SL),VW=Math.min(W-v0,document.documentElement.clientWidth-Math.max(SL,0)),m=VW*.015,tot=ws.reduce((a,b)=>a+b.w,0),gap=Math.max(4,(VW-2*m-tot)/(its.length-1));let x=v0+m;
  its.forEach((it,k)=>{it.style.left=(x-ws[k].off)+'px';x+=ws[k].w+gap})}
 addEventListener('load',lay);addEventListener('resize',lay);setTimeout(lay,300);
 }</script><script>{
