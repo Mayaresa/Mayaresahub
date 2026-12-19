@@ -213,6 +213,33 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .stage .it.i5 img{height:23.8vw!important}.stage .it.i3 img{height:44.3vw!important}.stage .it.i4 img{height:21.1vw!important}.stage .it.i6 img{height:18.4vw!important}
 }</style>
 
+<style>/*VSW*/
+.bar{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;column-gap:2vw!important;row-gap:7px!important;padding:calc(10px + env(safe-area-inset-top,0px)) 8px 8px!important}
+#rsUS{order:1}.lockup{order:2;margin:0!important;gap:1.9vw!important;padding:4px 6px 4px 4px!important}#rsGH{order:3}.ffx{order:4}
+.lk-ic{width:9.6vw!important;height:9.6vw!important}
+.lk-txt{gap:1.6vw!important}.lk-wm{height:3.05vw!important}.lk-tag{font-size:4vw!important}.lk-hub{font-size:3vw!important}
+.bar .rsv.rso{flex:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:9.4vw;max-width:44px;min-width:34px;height:calc(9.6vw + 8px);max-height:58px;padding:0!important;border-radius:14px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;border:1.5px solid rgba(128,205,41,.45)!important;color:#cfdbe6!important;box-shadow:none;transition:all .25s;position:relative;cursor:pointer}
+.bar .rsv .fl{display:block!important;font-size:4.6vw!important;line-height:1!important}
+.bar .rsv b{font-size:2.7vw!important;font-weight:900;letter-spacing:.08em;line-height:1}
+.bar .rsv.on{background:linear-gradient(180deg,#b9ec74,#6fb71f)!important;color:#06131f!important;border-color:#b9ec74!important;box-shadow:0 0 14px rgba(128,205,41,.6),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.bar .rsv:not(.on){opacity:.8}
+.bar .rsv.on::after{content:"";position:absolute;bottom:-5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#b9ec74;box-shadow:0 0 6px #b9ec74}
+.ffx{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:10px;height:22px}
+.ffl{flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,#80CD29)}
+.ffl.r{background:linear-gradient(90deg,#80CD29,transparent)}
+.ffp{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ffp svg{width:12px;height:12px}.ffp svg.m{transform:scaleX(-1)}
+.ffp b{font-family:Inter,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.28em;background:linear-gradient(90deg,#fff 0%,#fff 40%,#e8cf8a 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ffsh 4.5s linear infinite}
+.ffp b:last-of-type{margin-right:-.28em}
+.ffp i{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:19px;line-height:1;color:#9fe043;text-shadow:0 0 10px rgba(128,205,41,.6);margin:0 1px}
+@keyframes ffsh{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.ffp b{animation:none}}
+@media(min-width:720px){
+.bar{column-gap:14px!important}
+.lk-ic{width:46px!important;height:46px!important}.lk-txt{gap:12px!important}.lk-wm{height:21px!important}.lk-tag{font-size:25px!important}.lk-hub{font-size:17px!important}.lockup{gap:16px!important;padding:6px 12px 6px 6px!important}
+.bar .rsv.rso{width:48px;max-width:none;height:58px;max-height:none}.bar .rsv .fl{font-size:22px!important}.bar .rsv b{font-size:12px!important}
+.ffp b{font-size:14px}.ffp i{font-size:22px}.ffl{max-width:160px}}
+</style>
 </head>
 <body>
 <div class="app" id="top">
@@ -232,8 +259,10 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .reg i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
 </style>
 <header class="bar">
+  <button type="button" class="rso rsv" data-reg="us" id="rsUS" aria-label="US shoppers"><span class="fl">🇺🇸</span><b>US</b></button>
   <a class="lockup" href="#top" aria-label="Mayaresa, my healing, Hub: home"><span class="lk-ic"><img src="icon_dark.png" alt=""></span><span class="lk-txt"><img class="lk-wm" src="media/mayaresa-wordmark.png" alt="MAYARESA"><span class="lk-tag">my healing</span></span><span class="lk-hub">HUB</span></a>
-  <div class="rsw" role="group" aria-label="Choose where you shop"><button type="button" class="rso" data-reg="us" id="rsUS"><span class="fl">🇺🇸</span><span class="rt"><b>US</b><small>Shoppers</small></span></button><button type="button" class="rso" data-reg="gh" id="rsGH"><span class="fl">🇬🇭</span><span class="rt"><b>GH</b><small>Shoppers</small></span></button></div>
+  <button type="button" class="rso rsv" data-reg="gh" id="rsGH" aria-label="Ghana shoppers"><span class="fl">🇬🇭</span><b>GH</b></button>
+  <div class="ffx" aria-label="Food and Farmacy"><span class="ffl"></span><span class="ffp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15C3 12 2 6 8 1c6 5 5 11 0 14z" fill="#80CD29"/><path d="M8 14V5" stroke="#0b2438" stroke-width="1.2" stroke-linecap="round"/></svg><b>FOOD</b><i>&amp;</i><b>FARMACY</b><svg viewBox="0 0 16 16" aria-hidden="true" class="m"><path d="M8 15C3 12 2 6 8 1c6 5 5 11 0 14z" fill="#80CD29"/><path d="M8 14V5" stroke="#0b2438" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="ffl r"></span></div>
 </header>
 
 <style>
