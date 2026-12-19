@@ -1859,5 +1859,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('#atvPlay')
 var sc=b.parentNode,v=document.createElement('video');v.src='https://mayaresa.github.io/acres-heritage-tv/media/nano-explainer.mp4';v.poster='media/nano-farm.jpg';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;
 b.remove();sc.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});},true);
 </script>
+<script>{const st=document.querySelector('.stage'),SB=document.getElementById('shopbody'),CW=document.getElementById('cartw');
+if(st&&SB&&CW){st.style.cursor='pointer';st.style.pointerEvents='auto';st.querySelectorAll('*').forEach(e=>e.style.pointerEvents='auto');
+st.addEventListener('click',()=>{if(SB.hidden){CW.click()}else{SB.scrollIntoView({behavior:'smooth',block:'start'})}});}}</script>
 </body>
 </html>
