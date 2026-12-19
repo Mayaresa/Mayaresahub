@@ -164,7 +164,27 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 #shop .tabs .c-garden{--a:#c98a4b;--a2:#6b3f17}
 #shop .tabs .c-mid{--a:#3fa9f5;--a2:#14527f}
 </style>
-</head>
+<style>
+#shop .tabs[hidden]{display:none!important}
+.secbar{--a:#80CD29;--a2:#2f6b0f;grid-column:1/-1;position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;margin:14px 0 2px;border-radius:18px;background:linear-gradient(100deg,var(--a2) 0%,color-mix(in srgb,var(--a2) 55%,#0b2236) 55%,#0b2236 100%);border:1.5px solid color-mix(in srgb,var(--a) 60%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden;scroll-margin-top:150px;color:#fff}
+.secbar:first-child{margin-top:2px}
+.secbar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--a)}
+.secbar::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%)}
+.secbar i{flex:none;width:46px;height:46px;margin-left:4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--a),var(--a2));box-shadow:0 0 0 2px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.35)}
+.secbar svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.secbar svg .f{fill:#fff;stroke:none}
+.secbar .st{display:flex;flex-direction:column;min-width:0;line-height:1.15;position:relative;z-index:1}
+.secbar b{font-size:19px;font-weight:900;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.secbar small{font-size:12.5px;font-weight:700;color:color-mix(in srgb,var(--a) 55%,#fff);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.secbar small .fw{color:inherit!important;font-weight:inherit}
+.secbar em{margin-left:auto;position:relative;z-index:1;font-style:normal;font-size:11.5px;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px}
+.secbar.c-herbal{--a:#80CD29;--a2:#2f6b0f}
+.secbar.c-whole{--a:#e0a92e;--a2:#8a5a0c}
+.secbar.c-garden{--a:#c98a4b;--a2:#6b3f17}
+.secbar.c-mid{--a:#3fa9f5;--a2:#14527f}
+@media(max-width:370px){.secbar b{font-size:17px}.secbar em{display:none}}
+</style>
+<style>#shop .card.solo .im img[src*="bitters"]{width:52%}</style></head>
 <body>
 <div class="app" id="top">
 
@@ -1489,10 +1509,13 @@ function ctl(p){const q=cart[p.id]||0;return q?`<div class="step"><button type="
 function render(){
   if(!region)return;
   $('rsUS').classList.toggle('on',region==='us');$('rsGH').classList.toggle('on',region==='gh');$('rsUS').setAttribute('aria-pressed',region==='us');$('rsGH').setAttribute('aria-pressed',region==='gh');
-    $('tabs').innerHTML=`<div class="cath"><span>Shop by category</span><button type="button" class="call" data-tab="all" aria-pressed="${tab==='all'}">${tab==='all'?'Showing all':'Show all'}</button></div><div class="cgrid">`+TABS.map(t=>`<button type="button" class="cat c-${t[0]}" data-tab="${t[0]===tab?'all':t[0]}" aria-pressed="${t[0]===tab}"><i aria-hidden="true">${TICON[t[0]]}</i><b>${t[1]}</b><small>${t[2]}</small></button>`).join('')+'</div>';
-  const list=P.filter(p=>avail(p)&&inTab(p));
-  let _k=0;const _solo=list.map(p=>{if(p.solo)return true;const alone=p.fill&&_k%2===0&&list.filter(q=>!q.solo).indexOf(p)===list.filter(q=>!q.solo).length-1;if(!alone)_k++;return alone});
-  $('grid').innerHTML=list.length?list.map((p,_i)=>`<article class="card${_solo[_i]?' solo':''}"><button class="im${p.art?' art':''}" type="button" data-info="${p.id}" aria-label="Details: ${esc(p.name)}">${pic(p)}<span class="who">${esc(p.who)}</span></button><div class="bd"><h3>${esc(p.name)}</h3><p class="sub">${esc(sub(p))}</p><button class="more" type="button" data-info="${p.id}">What's inside</button>${p.sum?`<ul class="psum">${p.sum.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}<li class="pz">All from your phone · every report within 24 hours</li></ul>`:''}<div class="pr">${pm(p)}</div>${ced(price(p))}${ctl(p)}</div></article>`).join(''):'<p class="empty">Nothing here for your country yet. Message us on WhatsApp.</p>';
+  $('tabs').innerHTML='';$('tabs').hidden=true;tab='all';
+  const cardH=(p,so)=>`<article class="card${so?' solo':''}"><button class="im${p.art?' art':''}" type="button" data-info="${p.id}" aria-label="Details: ${esc(p.name)}">${pic(p)}<span class="who">${esc(p.who)}</span></button><div class="bd"><h3>${esc(p.name)}</h3><p class="sub">${esc(sub(p))}</p><button class="more" type="button" data-info="${p.id}">What's inside</button>${p.sum?`<ul class="psum">${p.sum.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}<li class="pz">All from your phone · every report within 24 hours</li></ul>`:''}<div class="pr">${pm(p)}</div>${ced(price(p))}${ctl(p)}</div></article>`;
+  const secs=TABS.map(t=>{const L=P.filter(p=>avail(p)&&t[3].includes(p.cat));if(!L.length)return'';
+    const ns=L.filter(q=>!q.solo);const odd=ns.length%2===1;
+    const body=L.map(p=>cardH(p,p.solo||(odd&&ns.indexOf(p)===ns.length-1))).join('');
+    return `<div class="secbar c-${t[0]}" id="sec-${t[0]}" role="heading" aria-level="3"><i aria-hidden="true">${TICON[t[0]]}</i><span class="st"><b>${t[1]}</b><small>${t[2]}</small></span><em>${L.length} item${L.length>1?'s':''}</em></div>`+body}).join('');
+  $('grid').innerHTML=secs||'<p class="empty">Nothing here for your country yet. Message us on WhatsApp.</p>';
   payBox();cartBar();
   if($('cSheet').classList.contains('open'))checkout();
   if(openInfo)info(openInfo);
@@ -1557,7 +1580,7 @@ function sent(){
 /* events */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;const ds=t.dataset;
-  if(ds.goto){tab=ds.goto;render()}
+  if(ds.goto){const sx=document.getElementById('sec-'+ds.goto);if(sx){e.preventDefault();sx.scrollIntoView({behavior:'smooth',block:'start'});return}}
   const h=t.getAttribute('href');if(h&&h.length>1&&h[0]==='#'){const el=document.getElementById(h.slice(1));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}return}
   if(ds.inc){change(ds.inc,1)}else if(ds.dec){change(ds.dec,-1)}
   else if(ds.info){info(ds.info)}else if(ds.tab){tab=ds.tab;render()}
