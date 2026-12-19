@@ -184,20 +184,28 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .secbar.c-mid{--a:#3fa9f5;--a2:#14527f}
 @media(max-width:370px){.secbar b{font-size:17px}.secbar em{display:none}}
 </style>
-<style>#shop .card.solo .im img[src*="bitters"]{width:52%}</style><style>/*HDR2*/
-.bar .brand{display:flex!important;flex-wrap:nowrap!important;flex-direction:row;align-items:center;justify-content:center;gap:0;margin:0!important;flex:1 1 0!important;min-width:0;padding-right:2vw}
-.bar .logo{--lg:44px}
-.bar .brand .wm{line-height:0;display:block;flex:none}
-.bar .brand .wm img{height:3.45vw!important;max-height:30px;width:auto!important;display:block}
-.bar .brand .tagx.tagh{flex:none;border:0!important;margin:0 0 0 1.6vw!important;padding:0!important;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500!important;letter-spacing:0!important;font-size:4.15vw!important;line-height:1!important;color:#9fe043!important;white-space:nowrap;text-transform:none;transform:translateY(-.08em)}
-.bar .brand .tagx.tagh::before,.bar .brand .tagx.tagh::after{display:none!important}
-.bar .brand .hub{flex:none;margin-left:2.4vw!important;font-size:3.3vw!important;padding:.3em .5em!important;border-radius:.3em .6em .6em .3em!important;align-self:center!important;line-height:1!important;letter-spacing:.04em;grid-row:auto!important}
-.bar .brand .hub::before{width:5px!important;height:5px!important;margin-top:-2.5px!important;left:-3.5px!important}
-.bar .brand .br{display:none!important}
-@media(max-width:719px){.bar .logo{width:44px!important;height:44px!important}}
-@media(min-width:720px){.bar .brand{padding-right:0}.bar .brand .wm img{height:30px!important}.bar .brand .tagx.tagh{font-size:34px!important;margin-left:14px!important}.bar .brand .hub{font-size:26px!important;margin-left:16px!important}}
+<style>#shop .card.solo .im img[src*="bitters"]{width:52%}</style><style>/*LOCKUP*/
+.bar{flex-wrap:wrap!important;justify-content:center!important;row-gap:10px!important;padding-left:12px!important;padding-right:12px!important}
+.lockup{order:1;flex:0 0 auto;margin:0 auto;display:inline-flex;align-items:center;gap:2.4vw;text-decoration:none;position:relative;padding:5px 7px 5px 5px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid transparent;background-clip:padding-box;box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 22px rgba(128,205,41,.14)}
+.lockup::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:linear-gradient(90deg,#80CD29,#e8cf8a 55%,#e63946);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
+.lk-ic{flex:none;width:10.5vw;height:10.5vw;max-width:46px;max-height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #80CD29,0 0 14px rgba(128,205,41,.55)}
+.lk-ic img{width:76%;height:auto;display:block}
+.lk-txt{display:flex;align-items:baseline;gap:2vw;white-space:nowrap}
+.lk-wm{height:3.7vw;max-height:22px;width:auto;display:block;align-self:center}
+.lk-tag{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:4.6vw;line-height:1;color:#9fe043;align-self:center;transform:translateY(-.06em)}
+.lk-hub{flex:none;position:relative;background:linear-gradient(180deg,#a6e05a,#6fb71f);color:#0b2438;font-weight:900;font-size:3.5vw;letter-spacing:.06em;line-height:1;padding:.42em .62em;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 12px rgba(128,205,41,.45)}
+.bar .rsw{order:2}
+@media(min-width:720px){
+.bar{position:sticky;justify-content:center!important}
+.lockup{gap:16px;padding:7px 12px 7px 7px}
+.lk-ic{width:46px;height:46px;max-width:none;max-height:none}
+.lk-txt{gap:12px}.lk-wm{height:21px;max-height:none}.lk-tag{font-size:25px}.lk-hub{font-size:17px}
+.bar .rsw{position:absolute!important;right:max(24px,calc(50vw - 520px));top:50%;transform:translateY(-50%);width:auto!important;flex-basis:auto!important;margin:0!important}.lockup{margin:0!important}
+}
+@media(min-width:720px) and (max-width:1000px){.bar .rsw{position:static;transform:none;width:100%!important;flex-basis:100%!important}}
 .tv{padding-top:6px!important}
 </style>
+
 
 <style>/*SHOW2*/@media(max-width:719px){
 .stage{height:70vw!important;margin-top:-6px}
@@ -224,8 +232,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .reg i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
 </style>
 <header class="bar">
-  <a class="logo" href="#top" aria-label="Mayaresa Hub home"><img src="icon_dark.png" alt=""></a>
-  <div class="nm brand"><span class="wm wmi"><img src="media/mayaresa-wordmark.png" alt="MAYARESA"></span><span class="tagx tagh">my healing</span><span class="hub">HUB</span></div>
+  <a class="lockup" href="#top" aria-label="Mayaresa, my healing, Hub: home"><span class="lk-ic"><img src="icon_dark.png" alt=""></span><span class="lk-txt"><img class="lk-wm" src="media/mayaresa-wordmark.png" alt="MAYARESA"><span class="lk-tag">my healing</span></span><span class="lk-hub">HUB</span></a>
   <div class="rsw" role="group" aria-label="Choose where you shop"><button type="button" class="rso" data-reg="us" id="rsUS"><span class="fl">🇺🇸</span><span class="rt"><b>US</b><small>Shoppers</small></span></button><button type="button" class="rso" data-reg="gh" id="rsGH"><span class="fl">🇬🇭</span><span class="rt"><b>GH</b><small>Shoppers</small></span></button></div>
 </header>
 
