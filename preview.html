@@ -269,6 +269,24 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 @media(min-width:720px){.lk-dot{width:10px;height:10px;border-width:2.6px;margin:0}}
 @media (prefers-reduced-motion:reduce){.lk-dot{animation:none}}
 </style>
+<style>/*SB2*/
+.secbar.sb2{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:128px;padding:14px 12px 14px 20px;margin:26px 0 4px;border-radius:24px;border-width:2px;overflow:visible;background:linear-gradient(115deg,var(--a2) 0%,color-mix(in srgb,var(--a2) 60%,#0b2236) 50%,#0b2236 100%)}
+.secbar.sb2:first-child{margin-top:14px}
+.secbar.sb2::before{border-radius:24px 0 0 24px;width:7px}
+.secbar.sb2::after{right:auto;left:-40px;top:-50px;width:180px;height:180px;opacity:.7}
+.sb2 .st{gap:4px}
+.sb2 .st b{font-size:clamp(21px,6.2vw,27px);line-height:1.05}
+.sb2 .st small{font-size:12px}
+.sb2 .st em{position:static;margin:6px 0 0;align-self:flex-start;font-style:normal;font-size:12px;font-weight:800;background:var(--a);color:#0b2236;border:0;border-radius:999px;padding:5px 12px;box-shadow:0 0 12px color-mix(in srgb,var(--a) 60%,transparent)}
+.sb2 .ph{position:relative;z-index:1;width:clamp(112px,33vw,150px);aspect-ratio:1;margin:-24px -4px -24px 0;border-radius:50%;background:#fff;padding:7%;box-shadow:0 0 0 4px var(--a),0 0 0 9px color-mix(in srgb,var(--a) 28%,transparent),0 14px 30px rgba(0,0,0,.45),0 0 34px color-mix(in srgb,var(--a) 55%,transparent);animation:sbfl 6s ease-in-out infinite}
+.sb2 .ph img{width:100%;height:100%;object-fit:contain;display:block;border-radius:50%}
+.secbar.sb2::before{display:none}
+.sb2.c-whole .ph img,.sb2.c-garden .ph img{transform:scale(1.22)}.sb2.c-herbal .ph img{transform:scale(1.08)}
+.sb2 .ph{overflow:hidden}
+@keyframes sbfl{50%{transform:translateY(-4px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.sb2 .ph{animation:none}}
+@media(max-width:370px){.sb2 .st em{display:inline-block!important}}
+</style>
 </head>
 <body>
 <div class="app" id="top">
@@ -1604,7 +1622,7 @@ function render(){
   const secs=TABS.map(t=>{const L=P.filter(p=>avail(p)&&t[3].includes(p.cat));if(!L.length)return'';
     const ns=L.filter(q=>!q.solo);const odd=ns.length%2===1;
     const body=L.map(p=>cardH(p,p.solo||(odd&&ns.indexOf(p)===ns.length-1))).join('');
-    return `<div class="secbar c-${t[0]}" id="sec-${t[0]}" role="heading" aria-level="3"><i aria-hidden="true">${TICON[t[0]]}</i><span class="st"><b>${t[1]}</b><small>${t[2]}</small></span><em>${L.length} item${L.length>1?'s':''}</em></div>`+body}).join('');
+    return `<div class="secbar sb2 c-${t[0]}" id="sec-${t[0]}" role="heading" aria-level="3"><span class="st"><b>${t[1]}</b><small>${t[2]}</small><em>${L.length} item${L.length>1?'s':''} <span aria-hidden="true">↓</span></em></span><span class="ph" aria-hidden="true"><img src="media/cat-${({garden:'plant'})[t[0]]||t[0]}.webp" alt="" loading="lazy"></span></div>`+body}).join('');
   $('grid').innerHTML=secs||'<p class="empty">Nothing here for your country yet. Message us on WhatsApp.</p>';
   payBox();cartBar();
   if($('cSheet').classList.contains('open'))checkout();
