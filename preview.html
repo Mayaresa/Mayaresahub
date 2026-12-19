@@ -240,6 +240,29 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .bar .rsv.rso{width:48px;max-width:none;height:58px;max-height:none}.bar .rsv .fl{font-size:22px!important}.bar .rsv b{font-size:12px!important}
 .ffp b{font-size:14px}.ffp i{font-size:22px}.ffl{max-width:160px}}
 </style>
+<style>/*REGSHOP*/
+.lockup{margin:0 auto!important;gap:2.4vw!important;padding:5px 8px 5px 5px!important}
+.lk-ic{width:10.5vw!important;height:10.5vw!important}.lk-txt{gap:2vw!important}.lk-wm{height:3.7vw!important}.lk-tag{font-size:4.6vw!important}.lk-hub{font-size:3.5vw!important}
+@media(min-width:720px){.lockup{gap:16px!important;padding:6px 12px 6px 6px!important}.lk-ic{width:50px!important;height:50px!important}.lk-txt{gap:13px!important}.lk-wm{height:23px!important}.lk-tag{font-size:27px!important}.lk-hub{font-size:18px!important}}
+#shopbody{scroll-margin-top:110px}
+.regs .regb small,.regs .regb b{text-transform:none!important;letter-spacing:0!important}
+.regs{margin:4px 12px 14px;padding:14px 12px 12px;border-radius:20px;background:linear-gradient(180deg,#0f2a40,#0b2236);border:1.5px solid rgba(166,224,90,.45);box-shadow:0 10px 24px rgba(0,0,0,.3);text-align:center;transition:box-shadow .3s}
+.regs.flash{box-shadow:0 0 0 3px #a6e05a,0 0 30px rgba(166,224,90,.7)}
+.regs-q{margin:0 0 10px;font-size:15px;font-weight:900;color:#fff;letter-spacing:.01em}
+.regs-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.regs .regb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:9px;padding:11px 10px;border-radius:15px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.18);color:#e8eef4;text-align:left;transition:all .2s}
+.regs .regb .fl{font-size:28px;line-height:1;flex:none}
+.regs .regb .rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.regs .regb b{font-size:15px;font-weight:900;line-height:1.1}
+.regs .regb small{font-size:11.5px;font-weight:600;color:#aebccb;line-height:1.2}
+.regs .regb .ck{display:none;position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;background:#a6e05a;color:#0b2438;font-style:normal;font-weight:900;font-size:13px;place-items:center;box-shadow:0 0 0 2px #0b2236}
+.regs .regb.on{background:linear-gradient(160deg,#b9ec74,#6fb71f);border-color:#b9ec74;color:#06131f;box-shadow:0 0 16px rgba(128,205,41,.55)}
+.regs .regb.on small{color:#1d3a0a}
+.regs .regb.on .ck{display:grid}
+.regln{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#eef8e2;border:1px solid #b9ec74;color:#14263a}
+.regln span{font-size:22px;line-height:1}.regln p{margin:0;flex:1;font-size:14px}.regln b{white-space:nowrap}
+.regln button{all:unset;cursor:pointer;font-weight:800;font-size:13.5px;color:#2f6b0f;text-decoration:underline;padding:4px 2px}
+</style>
 </head>
 <body>
 <div class="app" id="top">
@@ -259,9 +282,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 .reg i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
 </style>
 <header class="bar">
-  <button type="button" class="rso rsv" data-reg="us" id="rsUS" aria-label="US shoppers"><span class="fl">🇺🇸</span><b>US</b></button>
   <a class="lockup" href="#top" aria-label="Mayaresa, my healing, Hub: home"><span class="lk-ic"><img src="icon_dark.png" alt=""></span><span class="lk-txt"><img class="lk-wm" src="media/mayaresa-wordmark.png" alt="MAYARESA"><span class="lk-tag">my healing</span></span><span class="lk-hub">HUB</span></a>
-  <button type="button" class="rso rsv" data-reg="gh" id="rsGH" aria-label="Ghana shoppers"><span class="fl">🇬🇭</span><b>GH</b></button>
   <div class="ffx" aria-label="Food and Farmacy"><span class="ffl"></span><span class="ffp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15C3 12 2 6 8 1c6 5 5 11 0 14z" fill="#80CD29"/><path d="M8 14V5" stroke="#0b2438" stroke-width="1.2" stroke-linecap="round"/></svg><b>FOOD</b><i>&amp;</i><b>FARMACY</b><svg viewBox="0 0 16 16" aria-hidden="true" class="m"><path d="M8 15C3 12 2 6 8 1c6 5 5 11 0 14z" fill="#80CD29"/><path d="M8 14V5" stroke="#0b2438" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="ffl r"></span></div>
 </header>
 
@@ -556,6 +577,13 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
   <div class="ct-l"><b>Everything for your health, in one cart</b><small>MAYARESA ID · Detox · Arterial Cleanse · Wholefood Multivitamins · Fonio</small><span class="ct-go"><span class="ct-t">Tap to start shopping</span><i aria-hidden="true">▾</i></span></div>
 </button>
 <div class="shopbody" id="shopbody" hidden>
+  <div class="regs" id="regStrip" role="group" aria-label="Where are you shopping from?">
+    <p class="regs-q">Where are you shopping from?</p>
+    <div class="regs-b">
+      <button type="button" class="rso regb" data-reg="us" id="rsUS"><span class="fl">🇺🇸</span><span class="rt"><b>United States</b><small>Prices in $ (USD)</small></span><i class="ck" aria-hidden="true">✓</i></button>
+      <button type="button" class="rso regb" data-reg="gh" id="rsGH"><span class="fl">🇬🇭</span><span class="rt"><b>Ghana</b><small>Prices in GH₵ (cedis)</small></span><i class="ck" aria-hidden="true">✓</i></button>
+    </div>
+  </div>
   <div class="hiw" aria-label="How it works">
     <h3>How it works</h3>
   <ol>
@@ -1539,7 +1567,8 @@ const inTab=p=>tab==='all'||(TABS.find(t=>t[0]===tab)||[0,0,0,[]])[3].includes(p
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem('myrhub_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('myrhub_'+k,JSON.stringify(v))}catch(e){}}};
-let region=store.get('region'),cart=store.get('cart')||{},tab='all',ghDel='Delivery',personal=false;
+let region=store.get('region');if(!region){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}region=/^Africa\/(Accra|Abidjan|Lome|Ouagadougou)$/.test(tz)?'gh':'us';store.set('region',region)}
+let cart=store.get('cart')||{},tab='all',ghDel='Delivery',personal=false;
 const sackSvg='<svg viewBox="0 0 240 190" style="width:80%"><path d="M58 40C50 70 40 120 46 160c4 16 24 22 74 22s70-6 74-22c6-40-4-90-12-120Z" fill="#c8a978" stroke="#80CD29" stroke-width="2"/><path d="M58 40c22-10 102-10 124 0-10 8-114 8-124 0Z" fill="#b39262"/><rect x="74" y="88" width="92" height="56" rx="6" fill="#0b2438"/><text x="120" y="114" text-anchor="middle" font-family="Lora,serif" font-size="19" font-weight="700" fill="#f4efe3">FONIO</text><text x="120" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#80CD29">50 LB</text></svg>';
 const lblB=(x,y,t1,t2,c)=>`<g transform="translate(${x} ${y})"><use href="#btl"/><rect x="8" y="112" width="84" height="8" fill="${c}"/><rect x="8" y="120" width="84" height="54" fill="#fff"/><text x="50" y="140" class="l1">${t1}</text><text x="50" y="157" class="l2" fill="${c}">${t2}</text><text x="50" y="169" class="l3">6 fl oz</text></g>`;
 const B='#3d63e0',O='#e08a0b',R='#d9342b';
@@ -1597,7 +1626,7 @@ function checkout(){
   if(!items.length){$('cBody').innerHTML='<p class="fine" style="font-size:15px">Your basket is empty. Add the Detox or a multivitamin to get started.</p>';return}
   const f=id=>{const e=$(id);return e?e.value:''};
   const keep={nm:f('fNm'),ph:f('fPh'),ad:f('fAd'),nt:f('fNt'),em:f('fEm'),db:f('fDb')};
-  $('cBody').innerHTML=items.map(([k,q])=>{const p=P.find(x=>x.id===k);return `<div class="line">${p.thumb||p.imgs.length?`<img src="${p.thumb||imgOf(p)}" alt=""${p.thumb?' class="th"':''}>`:'<img alt="">'}<p><b>${esc(p.name)}</b><small>${pm(p)}${price(p)==null?'':' each'}</small></p><div class="mini"><button type="button" data-dec="${k}" aria-label="One fewer">−</button><output>${q}</output><button type="button" data-inc="${k}" aria-label="One more">+</button></div></div>`}).join('')+
+  $('cBody').innerHTML=`<div class="regln"><span>${gh?'🇬🇭':'🇺🇸'}</span><p>Shopping from <b>${gh?'Ghana · GH₵':'United States · $'}</b></p><button type="button" data-regchg>Change</button></div>`+items.map(([k,q])=>{const p=P.find(x=>x.id===k);return `<div class="line">${p.thumb||p.imgs.length?`<img src="${p.thumb||imgOf(p)}" alt=""${p.thumb?' class="th"':''}>`:'<img alt="">'}<p><b>${esc(p.name)}</b><small>${pm(p)}${price(p)==null?'':' each'}</small></p><div class="mini"><button type="button" data-dec="${k}" aria-label="One fewer">−</button><output>${q}</output><button type="button" data-inc="${k}" aria-label="One more">+</button></div></div>`}).join('')+
   `<div class="tot"><span style="font-weight:700">Products total</span><b>${money(total())}</b></div>${ced(total())}<p class="fine">${onlyMid?'MAYARESA ID is delivered remotely, no shipping needed.':gh?'Delivery cost is confirmed on WhatsApp before you pay.':'Shipping is confirmed on WhatsApp before you pay.'}</p>
   <div class="fld"><label for="fNm">${hasMid?'Full name':'Your name'}</label><input id="fNm" autocomplete="name"></div>
   <div class="fld"><label for="fPh">Your WhatsApp number</label><input id="fPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="${gh?'e.g. 024 000 0000':'e.g. (704) 555-0100'}"></div>
@@ -1862,5 +1891,6 @@ b.remove();sc.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});
 <script>{const st=document.querySelector('.stage'),SB=document.getElementById('shopbody'),CW=document.getElementById('cartw');
 if(st&&SB&&CW){st.style.cursor='pointer';st.style.pointerEvents='auto';st.querySelectorAll('*').forEach(e=>e.style.pointerEvents='auto');
 st.addEventListener('click',()=>{if(SB.hidden){CW.click()}else{SB.scrollIntoView({behavior:'smooth',block:'start'})}});}}</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('[data-regchg]');if(!b)return;e.preventDefault();const x=document.querySelector('#cSheet [data-close]');x&&x.click();const sb=document.getElementById('shopbody');if(sb&&sb.hidden){const cw=document.getElementById('cartw');cw&&cw.click()}setTimeout(()=>{const r=document.getElementById('regStrip');r&&r.scrollIntoView({behavior:'smooth',block:'center'});r&&r.classList.add('flash');setTimeout(()=>r&&r.classList.remove('flash'),1600)},350)});</script>
 </body>
 </html>
