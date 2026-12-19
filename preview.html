@@ -287,7 +287,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 @media (prefers-reduced-motion:reduce){.sb2 .ph{animation:none}}
 @media(max-width:370px){.sb2 .st em{display:inline-block!important}}
 </style>
-</head>
+<style>.shophead{-webkit-tap-highlight-color:transparent;transition:transform .15s}.shophead:active{transform:scale(.98)}.shophead:focus-visible{outline:3px solid #80CD29;outline-offset:4px;border-radius:18px}</style></head>
 <body>
 <div class="app" id="top">
 
@@ -535,7 +535,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
   <a class="nxs sbn" id="nxs" href="#season-join" hidden></a>
 </section>
 <section id="shop">
-  <div class="shophead">
+  <div class="shophead" role="button" tabindex="0" aria-label="Shop the Hub: open the shop">
     <svg class="sh-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32l-3 24a4 4 0 0 1-4 3.5H15a4 4 0 0 1-4-3.5z" fill="#80CD29"/><path d="M17 18v-5a7 7 0 0 1 14 0v5" stroke="#06131f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="17" cy="20" r="2.4" fill="#06131f"/><circle cx="31" cy="20" r="2.4" fill="#06131f"/></svg>
     <span class="sh-k">READY TO ORDER</span>
     <h2>Shop the <em>Hub</em></h2>
@@ -1916,5 +1916,8 @@ b.remove();sc.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});
 if(st&&SB&&CW){st.style.cursor='pointer';st.style.pointerEvents='auto';st.querySelectorAll('*').forEach(e=>e.style.pointerEvents='auto');
 st.addEventListener('click',()=>{if(SB.hidden){CW.click()}else{SB.scrollIntoView({behavior:'smooth',block:'start'})}});}}</script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('[data-regchg]');if(!b)return;e.preventDefault();const x=document.querySelector('#cSheet [data-close]');x&&x.click();const sb=document.getElementById('shopbody');if(sb&&sb.hidden){const cw=document.getElementById('cartw');cw&&cw.click()}setTimeout(()=>{const r=document.getElementById('regStrip');r&&r.scrollIntoView({behavior:'smooth',block:'center'});r&&r.classList.add('flash');setTimeout(()=>r&&r.classList.remove('flash'),1600)},350)});</script>
+<script>{const h=document.querySelector('.shophead'),SB=document.getElementById('shopbody'),CW=document.getElementById('cartw');
+if(h&&SB&&CW){h.style.cursor='pointer';const go=()=>{if(SB.hidden){CW.click()}else{SB.scrollIntoView({behavior:'smooth',block:'start'})}};
+h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});}}</script>
 </body>
 </html>
