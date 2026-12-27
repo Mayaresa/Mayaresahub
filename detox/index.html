@@ -151,7 +151,7 @@ const place=()=>$('vol').style.translate=two?(!at?'-50% 0':at===last()?'50% 0':'
 let [vr,un]=document.querySelectorAll('.rt');
 const swap=()=>{[vr,un]=[un,vr];vr.classList.remove('rest');vr.classList.add('on');un.classList.remove('on');bare();settle(vr)},bare=()=>un.style.visibility=vr._h?'':'hidden';
 const label_=()=>{for(const b of document.querySelectorAll('.snd'))b.textContent=quiet?'Page sound is off':'Page sound is on'};
-function pages(){drop_();vr.classList.remove('rest','hold','still','fly');vr.style.transform='';const[l,r]=view(at);put($('vl'),l);put(vr,r);bare();place();label_();bottle();soon()}
+function pages(){drop_();vr.classList.remove('rest','hold','still','fly');vr.style.transform='';const[l,r]=view(at);put($('vl'),l);put(vr,r);bare();place();label_();bottle();soon();if(at===last())riffArt()}
 /* once a page has settled, get the next turn ready */
 let ready_=null,idle=0;
 function drop_(){clearTimeout(idle);if(!two)un.classList.add('rest');if(ready_){ready_.el.remove();ready_=null}}
@@ -182,18 +182,63 @@ function make(lo){const A=view(lo),B=view(lo+1);return Sheet(A[1],two?B[0]:lo===
 /* on a phone the real page swings open: no copies, so nothing for a small memory to drop */
 function Leaf(e){const d=e.querySelector('.dim');return{el:{remove(){e.classList.remove('fly');e.style.transform='';d.style.opacity=0}},W:V.offsetWidth,q:0,pose(q){this.q=q;const w=Math.sin(Math.PI*q);e.style.transform=`rotateX(${(1.6*w).toFixed(3)}deg) rotateY(${(-97*q).toFixed(3)}deg) rotateZ(${(-1.1*w).toFixed(3)}deg)`;d.style.opacity=(.34*Math.min(1,q*1.25)).toFixed(3);$('shr').style.opacity=(.4*(1-q)**1.2*Math.min(1,q*14)).toFixed(3)}}}
 function lift1(lo,dir){busy=true;clearTimeout(idle);cancelAnimationFrame(rb);rb=0;vr.classList.add('hold');un.classList.add('still');put(un,view(dir>0?lo+1:lo)[1]);const s=Leaf(dir>0?vr:un);if(dir>0){vr.classList.add('fly');s.pose(0)}else{un.classList.add('fly');s.pose(1)}un.classList.remove('rest');return s}
-async function land1(s,ok){if(ok){swap()}const o=un;o.classList.add('rest');s.el.remove();$('shr').style.opacity=0;label_();place();vr.classList.remove('hold','rest');o.classList.remove('hold');await frames(2);vr.classList.remove('still');settle(vr);bottle();busy=false;hurry=1;const n=nextTurn;nextTurn=0;if(n)turn(n);else soon()}
+async function land1(s,ok){if(ok){swap()}const o=un;o.classList.add('rest');s.el.remove();$('shr').style.opacity=0;label_();place();vr.classList.remove('hold','rest');o.classList.remove('hold');await frames(2);vr.classList.remove('still');settle(vr);bottle();busy=false;hurry=1;const n=nextTurn;nextTurn=0;if(n)turn(n);else soon();if(at===last())riffArt()}
 /* start a turn: forward sheets were made ready while you read */
 function lift(lo,dir){if(!two)return lift1(lo,dir);busy=true;clearTimeout(idle);un.classList.remove('rest');vr.classList.add('hold');un.classList.add('hold');let s;if(dir>0){s=ready_&&ready_.lo===lo&&ready_.W===$('vol').offsetWidth?ready_:null;if(s)ready_=null;else{drop_();put(un,view(lo+1)[1]);s=make(lo)}shot(s);s.el.classList.remove('wait','warm');s.el.classList.add('off');s.pose(0);s.sw=frames(2).then(()=>{swap();if(two&&lo===0)put($('vl'),'')})}
  else{drop_();s=make(lo);s.pose(1);if(two)put($('vl'),view(lo)[0])}return s}
 /* the turn is over: ok is false when the page fell back */
 async function land_(s,dir,ok){if(!two)return land1(s,ok);await s.sw;if(dir>0){if(ok){if(two)put($('vl'),view(at)[0])}else swap()}else if(ok){put(un,view(at)[1]);swap()}else if(two)put($('vl'),view(at)[0]);
- label_();place();bottle();if(dir<0||!ok)await seen(vr);await frames(2);s.el.remove();vr.classList.remove('hold');un.classList.remove('hold');un.classList.add('rest');$('shr').style.opacity=$('shl').style.opacity=0;busy=false;hurry=1;const n=nextTurn;nextTurn=0;if(n)turn(n);else soon()}
+ label_();place();bottle();if(dir<0||!ok)await seen(vr);await frames(2);s.el.remove();vr.classList.remove('hold');un.classList.remove('hold');un.classList.add('rest');$('shr').style.opacity=$('shl').style.opacity=0;busy=false;hurry=1;const n=nextTurn;nextTurn=0;if(n)turn(n);else soon();if(at===last())riffArt()}
 let nextTurn=0;
 async function turn(dir){if(busy){nextTurn=dir;hurry=3;return}const nx=at+dir;if(nx<0||nx>last())return;if(calm){at=nx;pages();return}const lo=Math.min(at,nx),L=last(),s=lift(lo,dir);at=nx;place();
  if(lo===0)play(dir>0?'open':'close');else if(lo+1===L&&dir>0)play('close');else swish();
  await run(s,dir>0?1:0,hard(lo)?920:700,hard(lo)?soft:glide);land_(s,dir,true)}
 async function go(id){const i=P.findIndex(p=>p[0]===id)+1;if(!i)return;if(busy){hurry=3;setTimeout(()=>go(id),60);return}const t=where(i);if(t===at)return;const d=t>at?1:-1;if(!calm&&d>0){drop_();clearTimeout(idle);const A=view(at),far=t;if(!two){const s=lift1(t-1,1);swish();at=t;run(s,1,760,glide).then(()=>land1(s,true));return}busy=true;put(un,view(far)[1]);vr.classList.add('hold');un.classList.remove('rest');const s=Sheet(A[1],two?view(far)[0]:blank(at),hard(at)?1:two?14:8,2);shot(s);s.pose(0);await frames(2);swap();swish();at=far;place();run(s,1,760,glide).then(()=>land_(s,1,true))}else{at=t;if(!calm)swish();pages()}}
+/* ===== Back cover to front cover: the pages riffle back, like notes through a counter. One canvas, so phones hold a single layer ===== */
+const pic=n=>{const i=new Image;i.src=`img/${n}.webp`;return i.decode().then(()=>i).catch(()=>null)};
+let RF=null;const riffArt=()=>RF||=Promise.all([pic('riffle'),pic(document.documentElement.classList.contains('tall')?'cover_tall':'cover'),pic('back'),pic('endpaper'),pic('tap'),pic('tap_back')]);
+function flick(v,r){if(quiet||!ac)return;const b=SB['turn'+(tn=tn%4+1)];if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;s.connect(g).connect(ac.destination);s.start()}
+async function riffle(){
+ if(busy)return;if(calm){at=0;pages();return}
+ busy=true;hurry=1;drop_();cancelAnimationFrame(rb);rb=0;ac?.resume?.();
+ const art=await Promise.race([riffArt(),new Promise(r=>setTimeout(r,900))]);
+ if(!art||!art[0]||!art[1]){busy=false;at=0;pages();return}
+ const[strip,front,rear,endp,tapA,tapB]=art,W=V.offsetWidth,H=V.offsetHeight,D=4.2*W,R=Math.min(2,devicePixelRatio||1),iw=innerWidth,ih=innerHeight;
+ const cw=two?2.7*W:1.5*W,ch=1.36*H,ox0=two?1.35*W:.3*W,oy0=.17*H,c=document.createElement('canvas'),x=c.getContext('2d');c.width=cw*R;c.height=ch*R;c.style.cssText=`position:absolute;z-index:7;pointer-events:none;left:${-ox0}px;top:${-oy0}px;width:${cw}px;height:${ch}px`;
+ const cell=350,np=strip.width/200|0,page=k=>[strip,(k%np)*200,0,200,cell],whole=i=>[i,0,0,i.width,i.height];
+ /* covers with their badges, exactly where the page puts them */
+ const dress=(img,badge,host)=>{const t=document.createElement('canvas'),q=Math.min(2,R);t.width=W*q;t.height=H*q;const g=t.getContext('2d');g.scale(q,q);g.drawImage(img,0,0,W,H);const s=host?.querySelector('.stk'),a=host?.querySelector('.bk2');if(s&&badge)g.drawImage(badge,s.offsetLeft,s.offsetTop,s.offsetWidth,s.offsetHeight);
+  if(a&&g.roundRect){const l=a.offsetLeft,y=a.offsetTop,w=a.offsetWidth,h=a.offsetHeight,G=g.createLinearGradient(0,y,0,y+h);G.addColorStop(0,'#ffe9a6');G.addColorStop(1,'#f0b437');g.fillStyle=G;g.beginPath();g.roundRect(l,y,w,h,h/2);g.fill();const f=getComputedStyle(a);g.font=`${f.fontWeight} ${f.fontSize} ${f.fontFamily}`;g.fillStyle=f.color;g.textAlign='center';g.textBaseline='middle';g.fillText(a.textContent,l+w/2,y+h/2)}return whole(t)};
+ un.classList.add('still');put(un,COVER);const cover=dress(front,tapA,un),back=two&&rear?dress(rear,tapB,$('vl')):null,lining=endp?whole(endp):null;
+ /* the leaves: slow to start, quick through the middle, easing into the front cover */
+ const L=[],N=12,A0=two?180:104;let t0=0;
+ if(two){L.push({t:0,d:520,f:lining,b:back,hard:1});t0=170}
+ for(let k=0;k<N;k++){const m=Math.sin(Math.PI*Math.min(1,(k+.6)/(N-1)));L.push({t:t0,d:470-130*m,f:page(np-1-Math.floor(k*np/N)),b:page(Math.max(0,np-2-Math.floor(k*np/N)))});t0+=124-74*m**.7}
+ L.push({t:t0+10,d:640,f:cover,b:lining,hard:1,last:1});const END=t0+650;
+ const leaf=(l,q)=>{const E=A0*(1-q),B=l.hard?0:(two?64:46)*Math.sin(Math.PI*q),n=l.hard?Math.ceil(W/8):26,ds=W/n;let X=0,Z=0,px=0,pz=0;const o=two?0:.5*W,Q=[[0,0,H]];
+  /* a smooth outline first, then the page inside it */
+  const an=i=>Math.max(0,Math.min(180,E+B*((i+.5)/n-.3)))*Math.PI/180;for(let i=0,a=0,b=0;i<n;i++){a+=Math.cos(an(i))*ds;b+=Math.sin(an(i))*ds;const s=D/(D-b);Q.push([o+(a-o)*s,.45*H*(1-s),.45*H+.55*H*s])}
+  x.save();x.beginPath();Q.forEach(([X,y],i)=>i?x.lineTo(X,y):x.moveTo(X,y));for(let i=n;i>=0;i--)x.lineTo(Q[i][0],Q[i][2]);x.closePath();x.clip();
+  for(let i=0;i<n;i++){const a=an(i);X+=Math.cos(a)*ds;Z+=Math.sin(a)*ds;const s0=D/(D-pz),s1=D/(D-Z),x0=o+(px-o)*s0,x1=o+(X-o)*s1,s=Math.max(s0,s1)+.004,y=.45*H*(1-s),h=H*s,w=Math.abs(x1-x0),left=Math.min(x0,x1),fr=x1>=x0,T=fr?l.f:l.b;px=X;pz=Z;if(w<.15)continue;
+   if(T){const[im,sx,sy,sw,sh]=T,u=fr?i/n:1-(i+1)/n;x.drawImage(im,sx+u*sw,sy,sw/n,sh,left,y,w+.6,h)}else{x.fillStyle='#e9e0c6';x.fillRect(left,y,w+.6,h)}
+   const sha=(l.hard?.5:.1)*(1-Math.abs(Math.cos(a)))+(l.hard?0:.05*(1-i/n)**3);if(sha>.01){x.fillStyle=`rgba(8,20,18,${sha.toFixed(3)})`;x.fillRect(left,y,w+.6,h)}}
+  x.restore();
+  /* paper edge */
+  if(!l.hard){const s=D/(D-pz),e=(two?0:.5*W);x.fillStyle='#fff6';x.fillRect(e+(px-e)*s-.6,.45*H*(1-s),1.2,H*s)}};
+ let el=0,prev=0,first=true;
+ const draw=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(R,0,0,R,ox0*R,oy0*R);const S=L.map(l=>({l,q:Math.max(0,Math.min(1,(el-l.t)/l.d)),on:el>=l.t})),e=q=>q<.5?2*q*q:1-(-2*q+2)**2.4/2;
+  let base=-1;S.forEach((s,i)=>{if(s.q>=1)base=i});const fly=S.map((s,i)=>i).filter(i=>S[i].on&&S[i].q<1);
+  if(two){const nx=S.findIndex(s=>!s.on);if(nx>=0)leaf(S[nx].l,0)}
+  if(base>=0){leaf(S[base].l,1)}
+  /* soft shadow of the falling pages on the pile */
+  if(fly.length&&(base>=0||!two)){const q=Math.max(...fly.map(i=>S[i].q)),g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(0,0,0,.09)');g.addColorStop(1,'rgba(0,0,0,.02)');x.globalAlpha=Math.min(1,4*q*(1-q)+.15);x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1}
+  const ang=i=>A0*(1-e(S[i].q));for(const i of fly.filter(i=>ang(i)>90).reverse())leaf(S[i].l,e(S[i].q));for(const i of fly.filter(i=>ang(i)<=90))leaf(S[i].l,e(S[i].q))};
+ draw();V.append(c);await frames(1);at=0;
+ if(two){V.style.transitionDuration=END+'ms';$('vl').style.visibility='hidden'}place();
+ await new Promise(ok=>{const f=now=>{if(first){prev=now;first=false}el+=Math.min(34,Math.max(0,now-prev))*hurry;prev=now;L.forEach((l,i)=>{if(!l.s&&el>=l.t){l.s=1;l.last?play('close',.8):flick(.13+.1*(i%3===0),1.35+.5*Math.sin(Math.PI*i/L.length))}});draw();el<END?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});
+ el=1e6;draw();pages();$('vl').style.visibility='';await seen(vr);await frames(3);c.remove();c.width=c.height=0;V.style.transitionDuration='';
+ for(const a of vr.getAnimations({subtree:true}))if(a.animationName==='gl')a.currentTime=900;
+ busy=false;hurry=1;nextTurn=0;if(innerWidth!==iw||innerHeight!==ih)size()}
 /* ===== The Cell Detox bottle: the glass is a picture, the label is drawn live on it, sharp at every angle ===== */
 let gl=null,cv=null,U={},ang=0,spin=0,tb=0,rb=0,ready=0;
 function glInit(){cv=document.createElement('canvas');cv.width=640;cv.height=620;cv.className='cs';cv.style.cssText='left:0;width:100%;top:49.084%;height:45.421%';gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return;
@@ -232,7 +277,7 @@ $('fm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='I
 document.addEventListener('click',e=>{if(moved&&e.detail){moved=false;e.preventDefault();e.stopPropagation();return}const t=e.target.closest('button,a');
  if(!t){if(e.target.tagName==='DIALOG')return e.target.close();const s=e.target.closest('#vol');if(s){const r=vr.getBoundingClientRect();turn(at===last()?-1:e.clientX>=(two?r.left:r.left+r.width*.3)?1:-1)}return}if(t.tagName==='A')return;const d=t.dataset;
  if('x'in d)t.closest('dialog').close();else if(t.id==='btl')twirl();else if(t.classList.contains('snd')){quiet=!quiet;keep.set('quiet',quiet);label_();swish()}
- else if(d.go){d.go==='0'?(busy||(at=0,pages())):turn(+d.go)}else if(d.l){if(d.l===land)return;if(busy){hurry=3;setTimeout(()=>t.isConnected?t.click():0,120);return}const i=two?Math.max(1,2*at-2):at,id=P[i-1]?.[0];land=d.l;keep.set('land',land);P=build();const j=P.findIndex(p=>p[0]===id)+1;if(j)at=where(j);pages()}
+ else if(d.go){d.go==='0'?riffle():turn(+d.go)}else if(d.l){if(d.l===land)return;if(busy){hurry=3;setTimeout(()=>t.isConnected?t.click():0,120);return}const i=two?Math.max(1,2*at-2):at,id=P[i-1]?.[0];land=d.l;keep.set('land',land);P=build();const j=P.findIndex(p=>p[0]===id)+1;if(j)at=where(j);pages()}
  else if(d.to)go(d.to);else if(d.join)join(d.join);else if(d.g){pick[d.g]=d.v;form()}},true);
 /* drag a page and it follows your finger */
 let dg=null,moved=false;const V=$('vol');
