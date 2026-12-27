@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Visit counter</title></head><body><script>
+/* Google Analytics lives only in this small page. It has no forms or links, and it accepts only the short labels below. */
+const ID='G-ZS2SG3JZGY',OK=['page_view','view_item','add_to_cart','section_open','shop_open','basket_open','order_sent','season_form_open','season_request_sent','ask_mayaresa','book_open','guide_open','video_play','shop_us','shop_ghana'];
+const clean=s=>String(s==null?'':s).replace(/[^\w .&,:/-]/g,'').slice(0,70);
+window.dataLayer=[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});let on=false;
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||parent===window)return;const d=e.data||{};if(!OK.includes(d.n))return;
+ if(d.n==='page_view'){const u=location.origin+'/'+clean(d.path).replace(/^\/+/,'')+(d.src?'?utm_source='+encodeURIComponent(clean(d.src))+'&utm_medium='+encodeURIComponent(clean(d.med)):'');
+  const at={page_location:u,page_title:clean(d.title),page_referrer:/^https:\/\/[\w.-]+\/$/.test(d.ref||'')?d.ref:''};gtag('set',at);
+  if(!on){on=true;gtag('config',ID,{send_page_view:false,...at})}gtag('event','page_view',at);return}
+ if(!on)return;const p={};if(d.where)p.where=clean(d.where);if(d.item)p.items=[{item_id:clean(d.item),item_name:clean(d.name||d.item)}];gtag('event',d.n,p)});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s);
+parent.postMessage('count-ready',location.origin);
+</script></body></html>
