@@ -1,6 +1,11 @@
 /* Visit counting for the Hub and the Detox book. Only the fixed labels in this file are sent. Nothing typed in a form is read. */
 (()=>{
 const T=window.COUNT_TEST;if(!T&&!/^(www\.)?mayaresahub\.com$/.test(location.hostname))return;
+/* the owner's switch: open mayaresahub.com/?count=off once on a device to leave it out, ?count=on to count it again */
+const sw=(new URLSearchParams(location.search).get('count')||'').toLowerCase();let mine=false;
+try{if(sw==='off')localStorage.setItem('mh-nocount','1');if(sw==='on')localStorage.removeItem('mh-nocount');mine=localStorage.getItem('mh-nocount')==='1'}catch{}
+if(sw==='off'||sw==='on'){const b=document.createElement('div');b.setAttribute('role','status');b.textContent=sw==='on'?'Visits from this browser are being counted again.':mine?'Done. Visits from this browser are no longer counted.':'This browser could not save the setting. Try a normal window, not a private one.';b.style.cssText='position:fixed;z-index:9999;left:16px;right:16px;top:16px;max-width:420px;margin:auto;padding:14px 18px;border-radius:14px;background:#fff;color:#10261f;font:700 16px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0008';document.body.append(b);setTimeout(()=>b.remove(),7000)}
+if(mine)return;
 if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
 const book=/^\/detox\b/.test(location.pathname),h0=location.hash.slice(1).toLowerCase(),q=[];let go=false,first=true;
 const f=document.createElement('iframe');f.src='/count.html';f.title='Visit counter';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-9px;top:-9px;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
